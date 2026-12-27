@@ -44,7 +44,8 @@ h1 i{font-weight:400;color:var(--green)}
 .city-row label,.map-provider-control span{color:var(--muted)}
 .city-row input{font-size:15px}
 ::placeholder{color:#8a8d84;opacity:1}
-#sourceText{margin:12px 0 0;padding:6px 0;resize:vertical;height:268px;background-attachment:local;min-height:145px;font-size:16px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#e5e6dc 31px 32px) 0 6px local}
+#sourceText{margin:12px 0 0;padding:6px 0;resize:vertical;height:268px;min-height:145px;font-size:16px;line-height:32px;background:radial-gradient(circle,var(--dot,#cbd0c5) .8px,transparent 1.2px) 0 6px/16px 16px local}
+#sourceText:not(:placeholder-shown){--dot:#dfe2d8}
 #sourceText:focus,#cityInput:focus{outline:none}
 .city-row:focus-within{border-color:var(--green)}
 .actions{flex-wrap:wrap;margin-top:20px;gap:16px;justify-content:space-between}
