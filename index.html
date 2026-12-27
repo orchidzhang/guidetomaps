@@ -2139,32 +2139,99 @@
         justify-content: space-between;
       }
     }
-  </style>
+      /* Compact header and two-stage workspace */
+    body { background:#f5f6f0; color:#20382f }
+    .app { max-width:1320px; padding-top:24px }
+    .hero { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px }
+    .hero h1 { padding:0; font: bold clamp(30px,3vw,42px)/1.12 Georgia,serif; letter-spacing:-1.3px; color:#164f41 }
+    .hero h1::before,.result-heading::before,.actions .btn.primary::before,.count::before,.count::after { content:none }
+    .hero .subtitle { margin:5px 0 0; line-height:1.5; font-size:14px; color:#67776f; font-weight:400 }
+    .hero .status { margin:0 0 0 auto; white-space:normal; font-size:13px }
+    .brand { font:600 12px/1.6 system-ui; letter-spacing:2px; color:#58796a }
+    .workspace .panel { background:white; padding:22px; border-radius:20px; box-shadow:0 6px 24px #213b3010; border:1px solid #dce4db }
+    .field-head { margin-bottom:16px }
+    .field-head label,.result-heading { display:flex; align-items:center; gap:10px; font-size:21px; white-space:nowrap }
+    .step,.count { display:inline-grid; place-items:center; background:#e9f3eb; color:#22634c; font:600 13px/26px system-ui; border-radius:8px; min-width:28px }
+    .count { background:transparent; min-width:0; font-size:16px }
+    #sourceText { min-height:155px; height:clamp(175px,29vh,360px); padding:14px; font-size:15px; line-height:1.65 }
+    .actions { display:flex; flex-direction:column; gap:10px; margin-top:12px }
+    .actions .btn { width:100%; border-radius:12px }
+    .actions .btn.primary { min-height:46px; box-shadow:none }
+    .mode { display:flex; align-items:center; gap:6px; font-size:14px; color:#365d4e; cursor:pointer }
+    .mode input { width:17px; height:17px; accent-color:#275b47 }
+    .result-toolbar,.toolbar-actions,.filters { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:0; margin:0; border:0 }
+    .result-toolbar { justify-content:space-between; margin-bottom:16px }
+    .toolbar-actions { width:100%; justify-content:flex-start; gap:16px }
+    .map-provider-control { white-space:nowrap; flex:none; width:auto }
+    .map-provider-control select { min-width:115px }
+    .filters { padding-bottom:12px; border-bottom:1px solid #e6ece7; margin-bottom:12px }
+    .filters input,.filters select { border:1px solid #d9e3db; border-radius:10px; padding:9px; font-size:14px; height:40px; color:#284838; background:white }
+    .filters input { flex:1; min-width:110px }
+    .filters select { width:auto; appearance:auto }
+    .result-panel .empty { background:#f5f8f2; border:0; padding:clamp(30px,7vh,90px) 10px; border-radius:16px }
+    .atlas { display:block; width:min(90%,320px); margin:0 auto 20px }
+    .result-panel .empty-title { font-size:19px }
+    .result-panel .empty-copy { font-size:14px; line-height:1.6 }
+    #demo { margin-top:22px; color:#235b46; background:white; border:1px solid #c7dacf; padding:10px 18px; border-radius:24px; font-size:14px }
+    #notice { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#183e33; color:white; padding:12px 18px; border-radius:14px; font-size:14px; z-index:20; width:max-content; max-width:92vw; box-shadow:0 4px 18px #143a2822 }
+    #undo { margin-left:14px; color:#ffe299; background:none; font:inherit }
+    [hidden] { display:none!important }
+    button:disabled { opacity:.45; cursor:default }
+    .place-pin { font:600 14px system-ui; color:#29644e }
+    .place-card .place-area input { width:100%; min-width:0 }
+    .place-card .place-area { flex:1 }
+    @media(max-width:700px){
+      .app { padding-top:16px }
+      .workspace .panel { padding:15px }
+      .hero .status { margin:0; font-size:12px }
+      .hero { margin-bottom:14px }
+      .result-heading,.field-head label { font-size:18px; gap:5px }
+      .toolbar-actions { gap:10px }
+      .result-panel .places-list { padding:0 }
+      .result-panel .result-toolbar { padding:0 }
+      #sourceText { height:170px; font-size:16px }
+      .result-panel .place-card { padding:12px }
+      .map-provider-control span { display:none }
+      .place-head .place-name { flex-basis:145px }
+      .place-head .place-name textarea { font-size:17px }
+    }
+    @media(max-width:980px){
+      .result-panel .result-title { width:auto; flex:none }
+      .result-panel .count { position:static; min-width:0 }
+      .result-panel .map-provider-control { grid-column:auto; margin:0; padding:4px; width:auto }
+      .result-panel .map-provider-control select { min-width:105px; width:105px; font-size:13px }
+      .result-panel .toolbar-actions { display:grid; grid-template-columns:repeat(4,1fr); gap:6px }
+      .result-panel .tool-btn { min-height:40px; padding:4px; white-space:nowrap }
+      .result-panel .tool-icon,.result-panel .place-icon { display:none }
+      .result-panel .place-card { gap:10px; border-radius:12px; margin-bottom:10px; border:1px solid #e7ebe4 }
+    }
+    .result-panel .result-toolbar { flex-direction:row; justify-content:space-between }
+</style>
 </head>
 <body>
   <main class="app">
     <section class="hero" aria-labelledby="pageTitle">
       <div>
-        <h1 id="pageTitle">Guide to Maps</h1>
-        <p class="subtitle">Turn any travel guide into Google Maps pins.</p>
+        <div class="brand">orchidlab</div><h1 id="pageTitle">Guide to Maps</h1>
+        <p class="subtitle">从旅行攻略提取地点，用 Google Maps 或高德地图打开。</p>
       </div>
-      <div class="hero-note">Save travel inspiration,<br>never miss a great place.</div>
-      <div class="status" id="saveStatus">已准备</div>
+      <div class="status" id="saveStatus">清单保存在当前浏览器</div>
     </section>
 
     <section class="workspace">
       <div class="panel input-panel">
         <div class="field-head">
-          <label for="sourceText">✨ 粘贴旅行攻略</label>
-          <p class="field-copy">从任意攻略、笔记或文章中提取地点</p>
+          <label for="sourceText"><span class="step">01</span>粘贴旅行攻略</label>
+          <p class="field-copy">支持文字和截图，可连续整理多篇攻略</p>
         </div>
         <div class="city-row">
           <label for="cityInput">城市（可选）</label>
-          <input id="cityInput" type="text">
+          <input id="cityInput" placeholder="例如 巴黎、尾道" type="text">
         </div>
         <textarea id="sourceText" placeholder="粘贴小红书、博客、Reddit、公众号或 ChatGPT 旅行内容。&#10;我会提取地点，并生成地图链接。"></textarea>
 
         <div class="actions">
+          <label class="mode" id="mode" hidden><input type="checkbox" id="appendMode" checked>追加到清单，跳过同名同区域的地点</label>
           <button class="btn primary" id="extractBtn" type="button">提取地点</button>
           <button class="btn light ocr-trigger" id="imageOcrBtn" type="button">
             <span>上传截图识别</span><small>自动识别语言</small>
@@ -2172,7 +2239,7 @@
           <div class="minor-actions">
             <button class="text-action" id="sampleBtn" type="button">填入示例</button>
             <span aria-hidden="true">·</span>
-            <button class="text-action danger-text" id="clearBtn" type="button">清空</button>
+            <button class="text-action danger-text" id="clearBtn" type="button">全部清空</button>
           </div>
         </div>
         <input id="imageOcrInput" type="file" accept="image/*" hidden>
@@ -2188,26 +2255,46 @@
       <div class="panel result-panel">
         <div class="result-toolbar">
           <div class="result-title">
-            <h2 class="result-heading" id="resultHeading">地点清单 <span class="count" id="poiCount">0</span></h2>
+            <h2 class="result-heading" id="resultHeading"><span class="step">02</span>地点清单 <span class="count" id="poiCount">0</span></h2>
           </div>
-          <div class="toolbar-actions">
             <label class="map-provider-control" for="mapProvider"><span>地图</span><select id="mapProvider" aria-label="地图服务"><option value="auto">智能选择</option><option value="amap">高德地图</option><option value="google">Google Maps</option></select></label>
+          </div>
+        <div class="filters" id="filters" hidden>
+          <input type="search" id="searchBox" placeholder="搜索地点、区域或推荐理由" aria-label="搜索清单">
+          <select id="category" aria-label="按类型筛选"><option value="">全部类型</option></select>
+          <button class="text-action" id="resetFilter">重置</button>
+        </div>
+        <div class="toolbar-actions" style="margin-bottom:14px">
             <button class="tool-btn" id="csvBtn" type="button"><span class="tool-icon">⇩</span><span>导出 CSV</span></button>
             <button class="tool-btn" id="copyLinksBtn" type="button"><span class="tool-icon">⧉</span><span>复制全部</span></button>
             <button class="tool-btn" id="openAllBtn" type="button"><span class="tool-icon">↗</span><span>打开全部</span></button>
             <button class="tool-btn" id="addBtn" type="button"><span class="tool-icon">＋</span><span>新增地点</span></button>
-          </div>
         </div>
-
+        <p id="noResults" hidden>没有匹配的地点，试试其他关键词或重置筛选。</p>
         <div class="places-list" id="tableWrap">
           <div class="link-drawer hidden" id="linkDrawer"></div>
           <div id="poiBody"></div>
         </div>
         <div class="empty" id="emptyState">
           <div id="emptyInitial">
-            <div class="empty-icon">📍</div>
-            <p class="empty-title">粘贴一篇旅行攻略开始。</p>
-            <p class="empty-copy">我们会帮你提取咖啡店、餐厅、商店、景点和酒店。</p>
+            <svg class="atlas" viewBox="0 0 340 185" aria-hidden="true">
+              <defs><clipPath id="paper"><path d="M41 36 127 18 211 42 304 20 289 147 208 170 121 145 24 166Z"/></clipPath></defs>
+              <path fill="#dde7dd" d="M41 45 127 27 211 51 304 29 289 156 208 179 121 154 24 175Z"/>
+              <g clip-path="url(#paper)">
+                <path fill="#f4e8cc" d="M0 0H340V180H0Z"/>
+                <path fill="#a5cfa2" d="M0 0H100L74 64 0 100ZM182 104l56-11 32 66-64 38ZM270 79l60-26v60h-42Z"/>
+                <path fill="none" stroke="#fffdf5" stroke-width="6" d="M0 119 160 51 340 90M62 0 144 180M97 0 47 190M0 149 325 109M183 0 151 191M244 0 307 172M190 175 318 53"/>
+                <path fill="none" stroke="#94cfda" stroke-width="19" d="M0 26Q145 157 201 81T344 12"/>
+                <path fill="#6c8a6b" opacity=".14" d="M127 18 211 42 208 170 121 145Z"/>
+                <path fill="none" stroke="#246450" stroke-width="3.4" stroke-dasharray="4 7" stroke-linecap="round" d="M70 121Q110 41 151 104T252 77"/>
+                <circle cx="70" cy="121" r="7" fill="#236452" stroke="white" stroke-width="3"/>
+              </g>
+              <g fill-rule="evenodd"><path fill="#de693e" d="M252 80C246 72 223 49 223 32a29 29 0 0 1 58 0c0 17-23 40-29 48M241 32a11 11 0 1 0 22 0 11 11 0 1 0-22 0"/>
+              <path fill="#215f4a" d="M113 78Q94 56 94 46a19 19 0 1 1 38 0Q132 56 113 78M106 46a7 7 0 1 0 14 0 7 7 0 1 0-14 0"/></g>
+            </svg>
+            <p class="empty-title">把攻略里的好去处收在一起</p>
+            <p class="empty-copy">提取后可编辑地点、筛选分类，或在地图中打开。</p>
+            <button id="demo" type="button">试试巴黎咖啡店示例 →</button>
           </div>
           <div class="hidden" id="emptyNoMatch">
             <div class="empty-icon">🔎</div>
@@ -2219,10 +2306,9 @@
             </div>
           </div>
         </div>
-        <div class="made-with"><span class="made-text">Made with <span class="love-word">love</span> for travelers.</span><span class="flight-mark" aria-hidden="true"></span></div>
       </div>
     </section>
-  </main>
+  </main><div id="notice" hidden role="status"><span></span><button id="undo">撤销</button></div>
 
   <script>
     const STORAGE_KEY = "travel-poi-extractor-v1";
@@ -2270,6 +2356,72 @@
     let lastOcrFile = null;
     let mapProvider = "auto";
 
+    const searchBox = document.querySelector("#searchBox");
+    const category = document.querySelector("#category");
+    const appendMode = document.querySelector("#appendMode");
+    const notice = document.querySelector("#notice");
+    const undo = document.querySelector("#undo");
+    TYPES.forEach(type => category.add(new Option(typeLabel(type), type)));
+    let timer;
+    function feedback(message, previous) {
+      clearTimeout(timer);
+      notice.firstElementChild.textContent = message;
+      notice.hidden = false;
+      undo.hidden = !previous;
+      undo.onclick = () => {
+        if (ocrBusy) return;
+        pois = previous.pois;
+        sourceText.value = previous.text;
+        cityInput.value = previous.city;
+        hasFailedExtraction = false;
+        resetFilter();
+        render();
+        persist();
+        feedback("已撤销");
+      };
+      timer = setTimeout(() => notice.hidden = true, previous ? 10000 : 3500);
+    }
+    function snapshot() {
+      return { pois:structuredClone(pois), text:sourceText.value, city:cityInput.value };
+    }
+    function resetFilter() {
+      searchBox.value = category.value = "";
+    }
+    function normalized(value) {
+      return value.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
+    }
+    function matches(poi) {
+      return (!category.value || poi.type === category.value) &&
+        normalized([poi.name,poi.area,poi.reason].join(" ")).includes(normalized(searchBox.value));
+    }
+    function selectedPlaces() {
+      return pois.filter(poi => matches(poi) && poi.name.trim());
+    }
+    function applyFilter() {
+      linkDrawer.classList.add("hidden");
+      const filtering = !!(category.value || searchBox.value.trim());
+      let count = 0;
+      Array.from(poiBody.children).forEach((card, index) => {
+        card.hidden = !matches(pois[index]);
+        if (!card.hidden) {
+          count++;
+          card.querySelectorAll("textarea").forEach(fitReasonTextarea);
+        }
+      });
+      poiCount.textContent = filtering ? count + " / " + pois.length : String(pois.length);
+      document.querySelector("#filters").hidden = !pois.length;
+      document.querySelector("#noResults").hidden = !pois.length || !!count;
+      document.querySelector("#resetFilter").hidden = !filtering;
+      document.querySelector("#mode").hidden = !pois.length;
+      document.querySelector("#copyLinksBtn span:last-child").textContent = filtering ? "复制结果" : "复制全部";
+      document.querySelector("#openAllBtn span:last-child").textContent = filtering ? "打开结果" : "打开全部";
+      for (const id of ["csvBtn","copyLinksBtn","openAllBtn"]) document.getElementById(id).disabled = !count;
+    }
+    searchBox.oninput = category.onchange = applyFilter;
+    document.querySelector("#resetFilter").onclick = () => { resetFilter(); applyFilter(); };
+    function showResults() {
+      if (innerWidth <= 980) document.querySelector(".result-panel").scrollIntoView({block:"start"});
+    }
     function uid() {
       return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     }
@@ -3825,14 +3977,14 @@
       emptyInitial.classList.toggle("hidden", hasFailedExtraction);
       emptyNoMatch.classList.toggle("hidden", !hasFailedExtraction);
 
-      for (const poi of pois) {
+      for (const [index, poi] of pois.entries()) {
         const card = document.createElement("article");
         card.className = "place-card";
         const area = usablePoiArea(poi);
         const areaSize = Math.max(4, Math.min(22, Array.from(area).length + 1));
         card.innerHTML = `
           <div class="place-icon" aria-hidden="true">
-            <span class="place-pin">📍</span>
+            <span class="place-pin">${index + 1}</span>
           </div>
           <div class="place-main">
             <div class="place-head">
@@ -3845,14 +3997,13 @@
                 </select>
               </div>
             </div>
-            ${poi.area ? `
+            
               <div class="place-meta">
                 <div class="place-area">
-                  <input data-field="area" value="${escapeHtml(poi.area)}" aria-label="区域或城市">
+                  <input placeholder="添加城市或区域" data-field="area" value="${escapeHtml(poi.area)}" aria-label="区域或城市">
                 </div>
               </div>
-            ` : ""}
-            <textarea data-field="reason" aria-label="推荐理由">${escapeHtml(poi.reason)}</textarea>
+            <textarea placeholder="添加推荐理由" data-field="reason" aria-label="推荐理由">${escapeHtml(poi.reason)}</textarea>
           </div>
           <div class="place-actions">
             <a class="btn map-link" href="${mapUrl(poi)}" target="_blank" rel="noopener"><span>${mapProviderLabel(poi)}</span><span aria-hidden="true">↗</span></a>
@@ -3866,7 +4017,9 @@
             poi[field.dataset.field] = field.value;
             if (field.dataset.field === "reason" || field.dataset.field === "name") fitReasonTextarea(field);
             card.querySelector(".map-link").href = mapUrl(poi);
-            updateResultSummary();
+            card.querySelector(".map-link span").textContent = mapProviderLabel(poi);
+            linkDrawer.classList.add("hidden");
+            notice.hidden = true;
             persist();
           });
         });
@@ -3876,15 +4029,17 @@
         });
 
         card.querySelector(".place-delete").addEventListener("click", () => {
+          const previous = snapshot();
           pois = pois.filter((item) => item.id !== poi.id);
+          feedback("已移除地点",previous);
           render();
           persist();
         });
 
         poiBody.appendChild(card);
-        fitReasonTextarea(card.querySelector('[data-field="name"]'));
-        fitReasonTextarea(card.querySelector('[data-field="reason"]'));
+        card.onchange = applyFilter;
       }
+      applyFilter();
     }
 
     function escapeHtml(value) {
@@ -3896,7 +4051,8 @@
     }
 
     function openAllLinks() {
-      const validPois = pois.filter((poi) => poi.name.trim());
+      const validPois = selectedPlaces();
+      if (validPois.length > 5) { renderLinkDrawer(validPois); feedback("地点较多，请在清单中逐个打开"); return; }
       if (!validPois.length) {
         saveStatus.textContent = "暂无可打开链接";
         return;
@@ -3959,12 +4115,17 @@
     }
 
     function persist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
         text: sourceText.value,
         city: cityInput.value,
         mapProvider,
         pois
-      }));
+        }));
+      } catch {
+        saveStatus.textContent = "无法保存到浏览器，请导出 CSV 备份";
+        return;
+      }
       saveStatus.textContent = `已保存 ${new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`;
     }
 
@@ -4010,21 +4171,41 @@
       return { ...poi, name, area };
     }
 
-    function extractPlaces(fromOcr = false) {
+    function extractPlaces(fromOcr = false, previous = snapshot(), demo = false) {
       const hasSource = Boolean(sourceText.value.trim());
+      if (hasSource && !demo && !appendMode.checked && pois.length &&
+          !confirm("替换已有的 " + pois.length + " 个地点？")) {
+        sourceText.value = previous.text;
+        return [];
+      }
       let extracted = hasSource ? parsePois(sourceText.value, cityInput.value) : [];
-      if (fromOcr) {
+      if (fromOcr === true) {
         extracted = extracted
           .map(normalizeOcrPoi)
           .flatMap(splitOcrRoutePoi)
-          .filter(isLikelyOcrPoi)
-          .filter((poi, index, list) => list.findIndex((item) => item.name === poi.name) === index);
+          .filter(isLikelyOcrPoi);
       }
-      pois = extracted.length ? extracted : pois;
+      if (extracted.length) {
+        const append = !demo && appendMode.checked && pois.length;
+        const key = poi => JSON.stringify([normalized(poi.name),normalized(usablePoiArea(poi))]);
+        const seen = new Set(append ? pois.map(key) : []);
+        const fresh = extracted.filter(poi => {
+          const k = key(poi);
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+        pois = append ? pois.concat(fresh) : fresh;
+        resetFilter();
+        const skipped = extracted.length - fresh.length;
+        feedback((append ? "新增 " : "提取 ") + fresh.length + " 个地点" + (skipped ? "，跳过 " + skipped + " 个重复地点" : ""), previous);
+      } else {
+        feedback(!hasSource ? "请先粘贴攻略" : pois.length ? "没有识别到新地点，已保留原清单" : "没有识别到地点，试试每行一个店名");
+      }
       hasFailedExtraction = hasSource && !extracted.length && !pois.length;
       render();
       persist();
-      saveStatus.textContent = extracted.length ? `已提取 ${extracted.length} 个地点` : "";
+      if (extracted.length) showResults();
       return extracted;
     }
 
@@ -4116,6 +4297,7 @@
 
     async function recognizeScreenshot(file, language = "auto") {
       if (!file || ocrBusy) return;
+      const priorText = sourceText.value;
       lastOcrFile = file;
       ocrBusy = true;
       imageOcrBtn.disabled = true;
@@ -4159,8 +4341,12 @@
           return;
         }
 
+        if (lastOcrFile !== file || sourceText.value !== priorText) {
+          feedback("攻略已更改，已取消本次识别"); return;
+        }
+        const previous = snapshot();
         sourceText.value = recognizedText;
-        const extracted = extractPlaces(true);
+        const extracted = extractPlaces(true, previous);
         saveStatus.textContent = extracted.length
           ? `已识别文字并提取 ${extracted.length} 个地点`
           : "文字已识别，请检查后再提取地点";
@@ -4178,7 +4364,9 @@
     }
 
     function loadSaved() {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      let saved;
+      try { saved = localStorage.getItem(STORAGE_KEY); }
+      catch { saveStatus.textContent = "浏览器存储不可用"; return; }
       if (!saved) return;
       try {
         const data = JSON.parse(saved);
@@ -4190,12 +4378,14 @@
         render();
         saveStatus.textContent = "已恢复上次内容";
       } catch {
-        localStorage.removeItem(STORAGE_KEY);
+        saveStatus.textContent = "上次保存的内容无法读取";
       }
     }
 
     function addBlankPoi() {
       const city = cityInput.value.trim();
+      notice.hidden = true;
+      resetFilter();
       pois.push({
         id: uid(),
         name: "",
@@ -4206,11 +4396,12 @@
       });
       render();
       persist();
+      poiBody.lastElementChild.querySelector('[data-field="name"]').focus();
     }
 
     function downloadCsv() {
       const headers = ["POI 名称", "城市/区域", "类型", "推荐理由", "原文线索", "地图链接"];
-      const rows = pois.map((poi) => [poi.name, poi.area, poi.type, poi.reason, poi.clue, mapUrl(poi)]);
+      const rows = selectedPlaces().map((poi) => [poi.name, poi.area, poi.type, poi.reason, poi.clue, mapUrl(poi)]);
       const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
       const blob = new Blob([`\ufeff${csv}`], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -4228,7 +4419,7 @@
     }
 
     async function copyAllLinks() {
-      const validPois = pois.filter((poi) => poi.name.trim());
+      const validPois = selectedPlaces();
       const text = validPois
         .map((poi, index) => `${index + 1}. ${poi.name}\n${mapUrl(poi)}`)
         .join("\n\n");
@@ -4262,7 +4453,14 @@
       }
     }
 
-    document.querySelector("#extractBtn").addEventListener("click", extractPlaces);
+    document.querySelector("#extractBtn").addEventListener("click", () => extractPlaces());
+    sourceText.addEventListener("keydown", event => {
+      if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+        event.preventDefault();
+        extractPlaces();
+      }
+    });
+    document.querySelector("#demo").onclick = () => document.querySelector("#sampleBtn").click();
 
     imageOcrBtn.addEventListener("click", () => imageOcrInput.click());
     imageOcrInput.addEventListener("change", () => recognizeScreenshot(imageOcrInput.files?.[0]));
@@ -4272,11 +4470,13 @@
     });
 
     document.querySelector("#sampleBtn").addEventListener("click", () => {
+      if ((pois.length || sourceText.value.trim()) && !confirm("用巴黎示例替换当前攻略和清单？")) return;
+      const previous = snapshot();
+      lastOcrFile = null;
+      ocrRetry.classList.add("hidden");
       sourceText.value = SAMPLE_TEXT;
-      cityInput.value = cityInput.value || "Paris";
-      hasFailedExtraction = false;
-      render();
-      persist();
+      cityInput.value = "Paris";
+      extractPlaces(false,previous,true);
     });
 
     document.querySelector("#addBtn").addEventListener("click", addBlankPoi);
@@ -4286,13 +4486,16 @@
     document.querySelector("#copyLinksBtn").addEventListener("click", copyAllLinks);
 
     document.querySelector("#clearBtn").addEventListener("click", () => {
+      const previous = snapshot();
+      resetFilter();
+      feedback("已清空攻略和地点",previous);
       sourceText.value = "";
       cityInput.value = "";
       pois = [];
       hasFailedExtraction = false;
       lastOcrFile = null;
       ocrRetry.classList.add("hidden");
-      localStorage.removeItem(STORAGE_KEY);
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* session only */ }
       render();
       saveStatus.textContent = "已清空";
     });
@@ -4301,12 +4504,13 @@
 
     sourceText.addEventListener("input", () => {
       hasFailedExtraction = false;
-      render();
+      emptyInitial.classList.remove("hidden");
+      emptyNoMatch.classList.add("hidden");
+      notice.hidden = true;
       persist();
     });
     cityInput.addEventListener("input", () => {
-      updateResultSummary();
-      render();
+      notice.hidden = true;
       persist();
     });
 
