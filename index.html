@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-  <title>Guide to Maps</title>
+  <title>寻址 · Guide to Maps | orchidlab</title>
   <style>
 :root{--ink:#242d26;--green:#355743;--paper:#fcfbf7;--line:#d8d9cf;--muted:#72766e;--red:#aa492d}
 *{box-sizing:border-box}
@@ -260,13 +260,68 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--green);margin:0;c
 #batch:not([hidden]){position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
 #notice{z-index:4}
 #notice[hidden]{pointer-events:none}
+
+.brand-wrap{display:flex;flex-direction:column;align-items:flex-end}
+.orchidlab-switcher{position:relative;display:inline-flex;align-items:center}
+.brand.orchidlab-trigger{display:inline-flex;align-items:baseline;gap:5px;margin-left:auto;padding:2px 4px;border-radius:6px;color:#a44a3c;transition:background .15s ease}
+.brand.orchidlab-trigger:hover,.brand.orchidlab-trigger[aria-expanded="true"]{background:rgba(36,45,38,.05);color:#a44a3c}
+.orchidlab-caret{font:400 11px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--muted);transition:transform .16s ease;transform:translateY(-2px)}
+.brand.orchidlab-trigger[aria-expanded="true"] .orchidlab-caret{transform:translateY(-2px) rotate(180deg)}
+.orchidlab-popover{position:absolute;top:calc(100% + 8px);right:0;width:264px;padding:8px;background:#fffefb;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(36,45,38,.10);z-index:30;text-align:left}
+.orchidlab-popover-head{padding:4px 10px 6px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.orchidlab-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:8px;color:var(--ink);transition:background .15s ease}
+.orchidlab-item:hover{background:rgba(53,87,67,.06);color:var(--ink)}
+.orchidlab-item.is-current{background:rgba(36,45,38,.045)}
+.orchidlab-item-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.orchidlab-item-title{font-size:13px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.orchidlab-item-title::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--line);flex:none}
+.orchidlab-item.is-current .orchidlab-item-title::before{background:var(--green)}
+.orchidlab-item-sub{font-size:12px;color:var(--muted);padding-left:13px}
+.orchidlab-item-badge{font-size:11px;color:var(--green);padding-top:2px;flex:none}
+.orchidlab-item-arrow{font-size:12px;color:var(--red);padding-top:2px;flex:none}
+.site-footer{margin-top:56px;padding:22px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;font-size:12px;color:var(--muted)}
+.footer-brand-group{display:inline-flex;align-items:baseline;gap:8px}
+.footer-brand{font:400 23px/1.05 "Orchidlab Signature","Segoe Print",cursive;letter-spacing:-.3px;color:#a44a3c}
+.orchidlab-works{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.orchidlab-work{display:inline-flex;align-items:center;gap:5px;color:var(--green)}
+.orchidlab-work:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.orchidlab-work.is-current{color:var(--ink);font-weight:500}
+.orchidlab-work.is-current::before{content:"";width:5px;height:5px;border-radius:999px;background:var(--green)}
+.orchidlab-sep{color:var(--line)}
+@media (max-width:760px){
+  .brand-wrap{align-items:flex-start}
+  .brand.orchidlab-trigger{margin-left:0}
+  .orchidlab-popover{right:auto;left:0}
+}
 </style>
 </head>
 <body>
   <main class="app">
     <section class="hero" aria-labelledby="pageTitle">
       <h1 id="pageTitle">Guide <i>to Maps</i></h1>
-      <div><div class="brand">orchidlab</div><div class="status" id="saveStatus" role="status">第一阶段预览 · 仅保存在当前浏览器</div></div>
+      <div class="brand-wrap">
+        <div class="orchidlab-switcher" id="orchidlabSwitcher">
+          <button class="brand orchidlab-trigger" id="orchidlabToggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="orchidlabMenu">orchidlab<span class="orchidlab-caret" aria-hidden="true">▾</span></button>
+          <div class="orchidlab-popover" id="orchidlabMenu" role="menu" hidden>
+            <div class="orchidlab-popover-head">orchidlab 出品</div>
+            <a class="orchidlab-item" href="https://travel.orchidlab.work/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span class="orchidlab-item-main">
+                <span class="orchidlab-item-title">行旅之间 · A World Away</span>
+                <span class="orchidlab-item-sub">旅行手帐与行程规划</span>
+              </span>
+              <span class="orchidlab-item-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="orchidlab-item is-current" role="menuitem" aria-current="page">
+              <span class="orchidlab-item-main">
+                <span class="orchidlab-item-title">寻址 · Guide to Maps</span>
+                <span class="orchidlab-item-sub">攻略提取地点 · 地图清单</span>
+              </span>
+              <span class="orchidlab-item-badge">当前</span>
+            </div>
+          </div>
+        </div>
+        <div class="status" id="saveStatus" role="status">第一阶段预览 · 仅保存在当前浏览器</div>
+      </div>
     </section>
 
     <section class="workspace">
@@ -366,6 +421,17 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--green);margin:0;c
         </div>
       </div>
     </section>
+    <footer class="site-footer">
+      <div class="footer-brand-group">
+        <span class="footer-brand">orchidlab</span>
+        <span>· 出品</span>
+      </div>
+      <nav class="orchidlab-works" aria-label="orchidlab 作品目录">
+        <a class="orchidlab-work" href="https://travel.orchidlab.work/" target="_blank" rel="noopener noreferrer">行旅之间 · A World Away <span aria-hidden="true">↗</span></a>
+        <span class="orchidlab-sep" aria-hidden="true">/</span>
+        <span class="orchidlab-work is-current">寻址 · Guide to Maps</span>
+      </nav>
+    </footer>
   </main>
   <dialog id="routeDialog" aria-labelledby="routeTitle">
     <header><h2 id="routeTitle">步行路线</h2><button id="closeRoute" aria-label="关闭">×</button></header>
@@ -2781,6 +2847,33 @@ const mapProviderLabel = poi => GuideExtractor.mapProviderLabel(poi, mapProvider
       persist();
       saveStatus.textContent = mapProvider === "auto" ? "已启用智能地图选择" : `已切换为${mapProvider === "amap" ? "高德地图" : "Google Maps"}`;
     });
+
+    (function setupOrchidlabSwitcher() {
+      const switcher = byId("orchidlabSwitcher");
+      const toggle = byId("orchidlabToggle");
+      const menu = byId("orchidlabMenu");
+      if (!switcher || !toggle || !menu) return;
+      const setOpen = (open) => {
+        toggle.setAttribute("aria-expanded", String(open));
+        menu.hidden = !open;
+      };
+      toggle.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setOpen(menu.hidden);
+      });
+      menu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) setOpen(false);
+      });
+      document.addEventListener("click", (event) => {
+        if (!menu.hidden && !switcher.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !menu.hidden) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+    })();
 
     loadSaved();
     render();
