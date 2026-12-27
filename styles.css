@@ -1,0 +1,247 @@
+
+:root{--ink:#242d26;--green:#355743;--paper:#fcfbf7;--line:#d8d9cf;--muted:#72766e;--red:#aa492d}
+*{box-sizing:border-box}
+[hidden],.hidden,.tool-icon,.empty-icon,.ocr-trigger small{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+input,textarea,select,button{font:inherit;color:inherit;background:transparent;border:none;border-radius:0;min-width:0;padding:0}
+input,textarea{width:100%;display:block}
+button,a,select{cursor:pointer;color:var(--green);text-decoration:none}
+button:hover,a:hover{color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #668270;outline-offset:3px}
+h1,h2,p{margin:0}
+.app{max-width:1250px;width:90%;margin:0 auto;padding:38px 0}
+.hero,.field-head,.result-toolbar,.actions,.city-row,.toolbar-actions,.filters,.place-head,.place-actions,.link-drawer-head,.minor-actions{display:flex;align-items:center;gap:18px}
+.hero,.field-head,.result-toolbar,.link-drawer-head{justify-content:space-between}
+.hero{border-bottom:1.5px solid var(--ink);padding-bottom:24px;align-items:end}
+h1{font:normal clamp(42px,5vw,72px)/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+h1 i{font-weight:400;color:var(--green)}
+/* A World Away · OrchidLab handwritten signature */
+/* Bundled Caveat subset (only the orchidlab wordmark). No external font request.
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face {
+  font-family: "Orchidlab Signature";
+  src: url("data:font/ttf;base64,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AAEAAAAMAAMABgAcABwAHAAcABwAMgABAEIAAAABAAAADQABAAkAAQAGAAgACgAPABEAEwAYABoAAQAGAAsADAANAA4AEAASAAEABgACAAMABAAFAAcACQADAAEBRgABAUYAAAABAAAAAgADAAEBKgABATQAAAABAAAAAwADAAIA8AEiAAEBIgAAAAEAAAAEAAMAAgDcAQQAAQEOAAAAAQAAAAUAAwADAMgAyAD6AAEA+gAAAAEAAAAGAAMAAwCyALIA2gABAOQAAAABAAAABwADAAQAnACcAJwAzgABAM4AAAABAAAACAADAAQAhACEAIQArAABALYAAAABAAAACQADAAUAbABsAGwAbACeAAEAngAAAAEAAAAKAAMABQBSAFIAUgBSAHoAAQCEAAAAAQAAAAsAAwAGADgAOAA4ADgAOABqAAEAagAAAAEAAAAMAAMABgAcABwAHAAcABwARAABAE4AAAABAAAADQABABIAAgADAAQABQAHAAkACwAMAA0ADgAQABIAFAAVABYAFwAZABsAAQADAAoADwARAAEAAwABAAYACAABAAAAAQAIAAEAFAAJAAEAAAABAAgAAQAGABIAAgABAAEACQAAAAAAAQABAAgAAQAAABQAAQAAABwAAndnaHQBAAAAAAIAAwAAAAIBAQGQAAACvAAAAAA=") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.brand {
+  display: block;
+  margin-left: auto;
+  font: 400 28px/1.05 "Orchidlab Signature", "Segoe Print", cursive;
+  letter-spacing: -0.3px;
+  color: #a44a3c;
+  width: fit-content;
+}
+
+.status{margin-top:8px;font-size:12px;color:var(--muted);max-width:340px;text-align:right}
+.workspace{display:grid;grid-template-columns:39% 1fr;margin-top:32px;min-height:530px}
+.panel,.place-main,.place-name{min-width:0}
+.input-panel{padding-right:4vw;border-right:1px solid var(--line)}
+.result-panel{padding-left:4vw}
+.field-head,.result-toolbar{height:40px;margin-bottom:20px}
+.field-head label,h2{font-size:21px;letter-spacing:.02em;font-weight:600}
+.count{font:italic 19px Georgia,serif;color:var(--red);margin-left:4px}
+.city-row{gap:12px;border-bottom:1px solid var(--line);padding:9px 0;white-space:nowrap}
+.city-row label,.map-provider-control span{color:var(--muted)}
+.city-row input{font-size:15px}
+::placeholder{color:#8a8d84;opacity:1}
+#sourceText{margin:12px 0 0;padding:6px 0;resize:vertical;height:268px;min-height:145px;font-size:16px;line-height:32px;background:radial-gradient(circle,var(--dot,#cbd0c5) .8px,transparent 1.2px) 0 6px/16px 16px local}
+#sourceText:not(:placeholder-shown){--dot:#dfe2d8}
+#sourceText:focus,#cityInput:focus{outline:none}
+.city-row:focus-within{border-color:var(--green)}
+.actions{flex-wrap:wrap;margin-top:20px;gap:16px;justify-content:space-between}
+.mode{display:flex;align-items:center;gap:8px;font-size:13px;flex-basis:100%;cursor:pointer}
+.mode input{width:auto;accent-color:var(--green)}
+.primary{background:var(--green);color:white;padding:11px 22px;border-radius:3px;font-weight:500;font-size:15px}
+.primary:hover{background:#233e30;color:white}
+.primary:after{content:"⟶";margin-left:22px}
+.ocr-trigger:before{content:"＋";margin-right:5px}
+.minor-actions{font-size:13px;gap:12px}
+.danger-text,.place-delete{color:var(--muted)}
+.ocr-retry,.empty-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.map-provider-control{display:flex;gap:8px;font-size:13px}
+.filters{padding:8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.filters select{flex:none}
+.toolbar-actions{gap:22px;margin:12px 0;flex-wrap:wrap;font-size:13px}
+#addBtn{margin-left:auto}
+#addBtn:before{content:"＋"}
+.result-panel:has(#filters[hidden]) .toolbar-actions{justify-content:end;margin:0}
+
+.empty{text-align:center;padding:clamp(35px,8vh,100px) 0}
+.cafe{width:min(285px,78%);display:block;margin:0 auto 24px}
+.empty-title{font:normal 22px/1.4 Georgia,"Songti SC",serif}
+.empty-copy{color:var(--muted);margin:10px 0 20px}
+#demo{border-bottom:1px solid currentColor;color:var(--red);padding:2px 0}
+.place-card{display:grid;grid-template-columns:26px 1fr auto;gap:12px;padding:22px 0;border-top:1px solid var(--line)}
+.place-pin{font:italic 17px/28px Georgia;color:var(--red)}
+.place-name{flex:1}
+.place-card textarea{resize:none;overflow:hidden}
+.place-name textarea{font:normal 23px/1.22 Georgia,"Songti SC",serif;letter-spacing:-.025em}
+.place-type,.place-area,.place-actions{font-size:13px}
+.place-area input{color:var(--muted);margin:5px 0}
+.place-card textarea[data-field=reason]{color:#555b54;line-height:1.75}
+.place-actions{align-self:start;justify-content:end;flex-wrap:wrap;width:112px;gap:12px}
+.map-link{display:flex;justify-content:flex-end;gap:6px;width:100%;white-space:nowrap}
+.place-copy,.place-delete{font-size:16px;width:28px}
+.link-drawer{padding:14px;background:#f0f1e9;margin-bottom:12px}
+.bulk-map-link{display:flex;gap:14px;padding-top:12px;overflow-wrap:anywhere}
+.bulk-map-link small{display:block}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);padding:12px 20px;color:white;border-radius:4px;width:max-content;max-width:94vw}
+#undo{margin-left:16px;color:#f2d29e}
+@media(max-width:950px){
+.app{max-width:700px;padding-top:22px}
+.workspace{display:block;margin-top:18px}
+.input-panel,.result-panel{padding:0;border:none}
+.result-panel{margin-top:28px;border-top:1px solid var(--ink);padding-top:16px}
+.field-head,.result-toolbar{margin-bottom:8px}
+#sourceText{height:172px}
+.city-row input,.place-area input,.filters input{font-size:16px}
+.empty{padding:22px 0}
+}
+@media(max-width:600px){
+.hero{align-items:center;padding-bottom:14px;gap:8px;flex-wrap:wrap}
+h1{font-size:clamp(30px,9vw,42px)}
+.brand{font-size:25px}
+.status{display:none}
+.status.live{display:block;text-align:left}
+.hero:has(.live)>div{display:contents}
+.hero:has(.live) .status{flex-basis:100%}
+.field-head label,h2{font-size:18px}
+.toolbar-actions,.filters,.result-toolbar{gap:10px;font-size:12px}
+.place-card{grid-template-columns:1fr;padding:16px 0;gap:7px}
+
+.place-actions{width:auto;justify-content:start}
+.map-link{width:auto;margin-right:auto}
+.place-name textarea{font-size:20px}
+.place-copy,.place-delete{height:36px;width:36px}
+.filters input{width:0;flex:1}
+.map-provider-control span{display:none}
+}
+
+/* Selected places and walking directions */
+.toolbar-actions{gap:8px 16px}
+#chooseLabel,.place-icon,#batch{display:flex;align-items:center;gap:6px}
+#chooseLabel,.place-icon{cursor:pointer;min-height:32px}
+.place-icon{align-self:start}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--green);margin:0;cursor:pointer}
+#batch{gap:8px 16px;padding:10px 0;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px}
+#deletePicked{color:var(--red);margin-left:auto}
+#scope{font-weight:600}
+#routeDialog{width:min(92vw,460px);padding:22px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+#routeDialog::backdrop{background:#192e265c}
+#routeDialog header,#stops li{display:flex;align-items:center;justify-content:space-between}
+#routeDialog p,.ocr-help{font-size:13px;color:var(--muted);margin-top:10px}
+#stops{padding:0;list-style:none}
+#stops li{border-bottom:1px solid var(--line);padding:6px 0;cursor:grab}
+#stops span{flex:1;overflow-wrap:anywhere}
+#routeDialog button{width:40px;height:40px;font-size:20px}
+#goWalk{display:block;text-align:center;background:var(--green);padding:10px;color:white}
+#ocrProgress{font-size:13px;margin-top:10px;color:var(--green)}
+#cancelOcr{text-decoration:underline;margin-left:12px}
+@media(max-width:600px){
+  .place-card{grid-template-columns:22px minmax(0,1fr)}
+  .place-actions{grid-column:2}
+  .toolbar-actions{gap:4px 10px}
+  .toolbar-actions button,#batch button{min-height:36px}
+  .place-icon{min-height:26px}
+}
+
+.local-name{color:var(--green);font-size:14px}
+#batch:not([hidden]){position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+#notice{z-index:4}
+#notice[hidden]{pointer-events:none}
