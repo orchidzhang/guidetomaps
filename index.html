@@ -9,2255 +9,287 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
   <title>Guide to Maps</title>
   <style>
-    :root {
-      --bg: #f7f4ef;
-      --panel: #ffffff;
-      --ink: #1d1d1f;
-      --muted: #6f6a63;
-      --faint: #9a948b;
-      --line: #e7e0d7;
-      --soft: #f4efe7;
-      --soft-2: #faf8f4;
-      --accent: #315f52;
-      --accent-soft: #e7f0eb;
-      --warm: #d8a84f;
-      --warm-soft: #fbf3df;
-      --danger: #a13b32;
-      --shadow: 0 22px 60px rgba(63, 52, 39, 0.10);
-      --shadow-soft: 0 12px 34px rgba(63, 52, 39, 0.07);
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --radius-sm: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(216, 168, 79, 0.12), transparent 30%),
-        linear-gradient(180deg, rgba(245, 239, 226, 0.86) 0, rgba(247, 244, 239, 0) 180px),
-        var(--bg);
-      color: var(--ink);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      letter-spacing: 0;
-    }
-
-    button,
-    input,
-    textarea,
-    select {
-      font: inherit;
-    }
-
-    button {
-      border: 0;
-      cursor: pointer;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .app {
-      position: relative;
-      width: min(1420px, calc(100vw - 32px));
-      margin: 0 auto;
-      padding: 42px 0 42px;
-    }
-
-    .hero {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-
-    .hero-note {
-      color: var(--accent);
-      font-family: "Bradley Hand", "Comic Sans MS", "Segoe Print", cursive;
-      font-size: clamp(18px, 2vw, 24px);
-      line-height: 1.35;
-      transform: rotate(-2deg);
-      white-space: nowrap;
-    }
-
-    .hero-note::after {
-      content: "";
-      display: block;
-      width: 150px;
-      height: 10px;
-      margin: 2px 0 0 auto;
-      border-bottom: 2px solid rgba(49, 95, 82, 0.55);
-      border-radius: 50%;
-      transform: rotate(-4deg);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(38px, 5vw, 64px);
-      line-height: 0.98;
-      font-weight: 760;
-      letter-spacing: 0;
-    }
-
-    .subtitle {
-      margin: 12px 0 0;
-      color: #35312c;
-      font-size: clamp(18px, 2vw, 24px);
-      line-height: 1.25;
-      font-weight: 620;
-    }
-
-    .status {
-      color: var(--muted);
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(360px, 0.78fr) minmax(560px, 1.22fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-    }
-
-    .input-panel {
-      padding: 26px;
-      position: sticky;
-      top: 16px;
-    }
-
-    label {
-      display: block;
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 650;
-    }
-
-    .field-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .field-head label {
-      margin: 0;
-      color: var(--accent);
-      font-size: 24px;
-      line-height: 1.15;
-      font-weight: 780;
-    }
-
-    textarea,
-    input,
-    select {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      background: var(--soft-2);
-      color: var(--ink);
-      outline: 0;
-    }
-
-    textarea:focus,
-    input:focus,
-    select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(49, 95, 82, 0.12);
-    }
-
-    textarea {
-      min-height: 430px;
-      padding: 18px;
-      resize: vertical;
-      line-height: 1.65;
-      font-size: 15px;
-    }
-
-    input,
-    select {
-      min-height: 44px;
-      padding: 10px 12px;
-    }
-
-    .city-row {
-      margin: 0 0 16px;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .actions .btn.primary {
-      grid-column: 1 / -1;
-      min-height: 48px;
-      font-size: 15px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 10px 15px;
-      border-radius: 999px;
-      color: #fff;
-      background: var(--accent);
-      font-size: 14px;
-      font-weight: 720;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px rgba(49, 95, 82, 0.16);
-    }
-
-    .btn.secondary {
-      background: #2d2d2f;
-    }
-
-    .btn.light {
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
-
-    .btn.ghost {
-      min-height: 38px;
-      padding: 8px 10px;
-      background: transparent;
-      color: var(--accent);
-      border: 0;
-      box-shadow: none;
-    }
-
-    .btn.ghost:hover {
-      box-shadow: none;
-      background: var(--accent-soft);
-    }
-
-    .btn.warn {
-      background: #8a673d;
-    }
-
-    .btn.danger {
-      background: #fff7f5;
-      color: var(--danger);
-      border: 1px solid #efd1ca;
-    }
-
-    .btn.icon {
-      width: 38px;
-      min-height: 38px;
-      padding: 0;
-      font-size: 18px;
-    }
-
-    .result-panel {
-      padding: 0;
-      position: relative;
-      background: transparent;
-      border-color: transparent;
-      box-shadow: none;
-    }
-
-    .result-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding: 4px 6px 0;
-    }
-
-    .result-title {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      font-weight: 760;
-    }
-
-    .result-heading {
-      margin: 0;
-      color: var(--accent);
-      font-size: 28px;
-      line-height: 1.2;
-    }
-
-    .result-subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .tool-btn {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      min-width: 74px;
-      min-height: 58px;
-      padding: 8px 10px;
-      border-radius: 14px;
-      background: transparent;
-      color: #4e554f;
-      font-size: 12px;
-      font-weight: 680;
-    }
-
-    .tool-btn:hover {
-      background: var(--soft-2);
-      box-shadow: none;
-      transform: translateY(-1px);
-    }
-
-    .tool-icon {
-      color: #566059;
-      font-size: 22px;
-      line-height: 1;
-    }
-
-    .count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 28px;
-      height: 24px;
-      padding: 0 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 780;
-    }
-
-    @media (min-width: 981px) {
-      .app {
-        width: min(1240px, calc(100vw - 64px));
-        padding: 48px 0 56px;
-      }
-
-      .hero {
-        margin-bottom: 28px;
-      }
-
-      h1 {
-        font-size: clamp(46px, 4.8vw, 68px);
-        font-weight: 760;
-      }
-
-      .subtitle {
-        max-width: 620px;
-        color: #4a4339;
-        font-size: 19px;
-        font-weight: 540;
-      }
-
-      .workspace {
-        grid-template-columns: minmax(360px, 0.82fr) minmax(540px, 1.18fr);
-        gap: 24px;
-        align-items: start;
-      }
-
-      .panel,
-      .result-panel {
-        border-radius: 30px;
-      }
-
-      .input-panel {
-        padding: 30px;
-        background: rgba(255, 255, 255, 0.84);
-        border-color: rgba(224, 216, 204, 0.86);
-        box-shadow: var(--shadow);
-      }
-
-      .field-head {
-        margin-bottom: 22px;
-      }
-
-      .field-head label {
-        font-size: 25px;
-        letter-spacing: 0;
-      }
-
-      label {
-        color: #7c7569;
-        font-size: 12px;
-        letter-spacing: 0.02em;
-      }
-
-      textarea,
-      input,
-      select {
-        border-color: rgba(222, 213, 199, 0.9);
-        border-radius: 16px;
-        background: rgba(250, 248, 244, 0.92);
-      }
-
-      textarea {
-        min-height: 455px;
-        padding: 20px;
-        color: #282624;
-        font-size: 15px;
-        line-height: 1.72;
-      }
-
-      input,
-      select {
-        min-height: 48px;
-        padding: 12px 14px;
-      }
-
-      .city-row {
-        margin-bottom: 18px;
-      }
-
-      .actions {
-        gap: 11px;
-        margin-top: 18px;
-      }
-
-      .btn {
-        min-height: 46px;
-        border-radius: 16px;
-      }
-
-      .actions .btn.primary {
-        min-height: 52px;
-        background: #315f52;
-        box-shadow: 0 16px 28px rgba(49, 95, 82, 0.18);
-      }
-
-      .btn.light {
-        background: #fff;
-      }
-
-      .result-panel {
-        padding: 26px;
-        background: rgba(255, 255, 255, 0.88);
-        border: 1px solid rgba(224, 216, 204, 0.86);
-        box-shadow: var(--shadow);
-      }
-
-      .result-toolbar {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 18px;
-        margin-bottom: 22px;
-        padding: 0 2px 22px;
-        border-bottom: 1px solid rgba(231, 224, 215, 0.9);
-      }
-
-      .result-title {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-      }
-
-      .result-heading {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: #254d43;
-        font-size: 30px;
-        font-weight: 760;
-      }
-
-      .count {
-        min-width: 32px;
-        height: 28px;
-        padding: 0 11px;
-        background: var(--warm-soft);
-        color: #7d5b1d;
-        font-size: 14px;
-      }
-
-      .toolbar-actions {
-        justify-content: flex-start;
-        gap: 10px;
-      }
-
-      .tool-btn {
-        flex-direction: row;
-        min-width: 0;
-        min-height: 38px;
-        padding: 8px 12px;
-        border: 1px solid rgba(231, 224, 215, 0.92);
-        border-radius: 999px;
-        background: rgba(250, 248, 244, 0.72);
-        color: #5d625c;
-        font-size: 12px;
-        font-weight: 690;
-      }
-
-      .tool-btn:hover {
-        background: #fff;
-        box-shadow: var(--shadow-soft);
-      }
-
-      .tool-icon {
-        color: #66706a;
-        font-size: 15px;
-      }
-
-      .places-list {
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-
-      #poiBody {
-        gap: 16px;
-      }
-
-      .place-card {
-        grid-template-columns: minmax(0, 1fr) 150px;
-        gap: 22px;
-        padding: 22px;
-        border: 1px solid rgba(231, 224, 215, 0.88);
-        border-radius: 22px;
-        background: linear-gradient(180deg, #fff 0%, #fffdf9 100%);
-        box-shadow: var(--shadow-soft);
-      }
-
-      .place-card:first-child,
-      .place-card:last-child {
-        padding-top: 22px;
-        padding-bottom: 22px;
-      }
-
-      .place-main {
-        gap: 12px;
-      }
-
-      .place-head {
-        align-items: start;
-        gap: 14px;
-      }
-
-      .place-name input {
-        min-height: 34px;
-        color: #202020;
-        font-size: 25px;
-        line-height: 1.15;
-        font-weight: 760;
-      }
-
-      .place-card select {
-        min-width: 92px;
-        min-height: 34px;
-        padding: 6px 30px 6px 14px;
-        background: #f7f0e4;
-        color: #4d4a43;
-        font-size: 13px;
-      }
-
-      .place-meta {
-        color: #70695f;
-        font-size: 14px;
-      }
-
-      .place-area input {
-        color: #70695f;
-        font-size: 14px;
-      }
-
-      .place-card textarea {
-        min-height: 74px;
-        padding: 4px 0 0;
-        color: #363330;
-        font-size: 15px;
-        line-height: 1.72;
-      }
-
-      .place-card input:focus,
-      .place-card select:focus,
-      .place-card textarea:focus {
-        background: rgba(250, 248, 244, 0.92);
-      }
-
-      .place-actions {
-        gap: 9px;
-        align-self: stretch;
-        align-content: center;
-      }
-
-      .map-link {
-        min-height: 46px;
-        padding: 10px 13px;
-        border-radius: 16px;
-        font-size: 14px;
-        box-shadow: none;
-      }
-
-      .place-copy,
-      .place-delete {
-        min-height: 42px;
-        border-radius: 14px;
-        background: #fff;
-        box-shadow: none;
-      }
-
-      .empty {
-        border-radius: 22px;
-        background: rgba(250, 248, 244, 0.78);
-      }
-    }
-
-    .places-list,
-    #poiBody {
-      display: grid;
-      gap: 0;
-    }
-
-    .places-list {
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--panel);
-      box-shadow: var(--shadow);
-    }
-
-    .place-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 168px;
-      gap: 24px;
-      padding: 20px 0;
-      border: 1px solid var(--line);
-      border-width: 0 0 1px;
-      border-radius: 0;
-      background: #fff;
-      box-shadow: none;
-    }
-
-    .place-card:first-child {
-      padding-top: 8px;
-    }
-
-    .place-card:last-child {
-      border-bottom: 0;
-      padding-bottom: 4px;
-    }
-
-    .place-main {
-      min-width: 0;
-      display: grid;
-      gap: 9px;
-      align-content: start;
-    }
-
-    .place-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .place-name {
-      min-width: 0;
-    }
-
-    .place-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #5f5a53;
-      font-size: 16px;
-      line-height: 1.35;
-    }
-
-    .place-pin {
-      flex: 0 0 auto;
-      filter: saturate(0.95);
-    }
-
-    .place-card input,
-    .place-card select,
-    .place-card textarea {
-      background: transparent;
-      border-color: transparent;
-      padding: 0;
-    }
-
-    .place-card input {
-      min-height: 26px;
-      font-weight: 500;
-    }
-
-    .place-card select {
-      width: auto;
-      min-width: 96px;
-      max-width: 132px;
-      min-height: 32px;
-      padding: 5px 30px 5px 14px;
-      border-color: transparent;
-      border-radius: 999px;
-      background: #f6f0e7;
-      color: #4d4a43;
-      font-size: 13px;
-      font-weight: 650;
-      line-height: 1.2;
-      text-align: center;
-      text-align-last: center;
-      appearance: none;
-      -webkit-appearance: none;
-    }
-
-    .place-type {
-      position: relative;
-      flex: 0 0 auto;
-    }
-
-    .place-type::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: 13px;
-      width: 7px;
-      height: 7px;
-      border-right: 2px solid #70695f;
-      border-bottom: 2px solid #70695f;
-      transform: translateY(-65%) rotate(45deg);
-      pointer-events: none;
-    }
-
-    .place-name input {
-      width: 100%;
-      color: var(--ink);
-      font-size: clamp(20px, 1.65vw, 24px);
-      line-height: 1.18;
-      font-weight: 760;
-      letter-spacing: 0;
-    }
-
-    .place-area input {
-      width: 100%;
-      color: #5f5a53;
-      font-size: 16px;
-      line-height: 1.35;
-      font-weight: 500;
-    }
-
-    .place-card textarea {
-      min-height: 0;
-      padding: 3px 0 0;
-      resize: none;
-      overflow: hidden;
-      color: #2b2b2d;
-      font-size: 16px;
-      line-height: 1.65;
-      font-weight: 400;
-    }
-
-    .place-card input:focus,
-    .place-card select:focus,
-    .place-card textarea:focus {
-      background: var(--soft-2);
-      border-color: var(--accent);
-    }
-
-    .place-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      align-content: start;
-      align-self: center;
-      margin-top: 0;
-    }
-
-    .map-link {
-      display: inline-flex;
-      flex-direction: row;
-      grid-column: 1 / -1;
-      min-height: 58px;
-      padding: 11px 14px;
-      border-radius: 13px;
-      font-size: 15px;
-      line-height: 1.3;
-      font-weight: 760;
-      box-shadow: 0 14px 28px rgba(49, 95, 82, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      white-space: nowrap;
-      text-align: center;
-      gap: 7px;
-    }
-
-    .place-copy,
-    .place-delete {
-      min-height: 48px;
-      padding: 9px;
-      border-radius: 12px;
-      font-size: 21px;
-      color: #3e403d;
-      background: #fff;
-      border: 1px solid var(--line);
-      box-shadow: 0 5px 14px rgba(64, 50, 34, 0.05);
-    }
-
-    .place-delete {
-      color: var(--danger);
-      background: #fff;
-    }
-
-    .empty {
-      padding: 54px 22px;
-      color: var(--muted);
-      text-align: center;
-      border: 1px dashed var(--line);
-      border-radius: var(--radius-md);
-      background: var(--soft-2);
-    }
-
-    .empty-icon {
-      font-size: 30px;
-      margin-bottom: 10px;
-    }
-
-    .empty-title {
-      margin: 0;
-      color: var(--ink);
-      font-size: 19px;
-      font-weight: 740;
-    }
-
-    .empty-copy {
-      margin: 8px auto 0;
-      max-width: 440px;
-      line-height: 1.6;
-    }
-
-    .empty-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .empty-actions .btn {
-      min-height: 38px;
-      padding: 8px 14px;
-      font-size: 13px;
-    }
-
-    .link-drawer {
-      display: grid;
-      gap: 8px;
-      margin: 0 0 16px;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--soft-2);
-    }
-
-    .link-drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 650;
-    }
-
-    .link-drawer-close {
-      min-height: 30px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      color: var(--muted);
-      background: #fff;
-      border: 1px solid var(--line);
-      font-size: 12px;
-      box-shadow: none;
-    }
-
-    .bulk-map-link {
-      display: grid;
-      grid-template-columns: 26px 1fr;
-      gap: 10px;
-      align-items: center;
-      padding: 11px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 650;
-    }
-
-    .bulk-map-link small {
-      display: block;
-      margin-top: 2px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .made-with {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 12px;
-      margin-top: 24px;
-      color: var(--accent);
-      font-family: "Bradley Hand", "Marker Felt", "Segoe Print", "Comic Sans MS", cursive;
-      font-size: clamp(22px, 2vw, 30px);
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      line-height: 1.1;
-      transform: rotate(-1.4deg);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
-    }
-
-    .made-with .love-word {
-      color: #b45b54;
-      font-weight: 600;
-    }
-
-    .made-text {
-      display: inline-block;
-    }
-
-    .flight-mark {
-      position: relative;
-      display: inline-block;
-      width: 112px;
-      height: 36px;
-      flex: 0 0 auto;
-    }
-
-    .flight-mark::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 22px;
-      top: 15px;
-      height: 18px;
-      border-top: 2px dashed rgba(49, 95, 82, 0.4);
-      border-radius: 60% 45% 0 0;
-      transform: rotate(-7deg);
-    }
-
-    .flight-mark::after {
-      content: "✈︎";
-      position: absolute;
-      right: 0;
-      top: -1px;
-      color: var(--accent);
-      font-size: 28px;
-      line-height: 1;
-      transform: rotate(-16deg);
-      text-shadow: 0 2px 8px rgba(49, 95, 82, 0.16);
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    @media (min-width: 981px) {
-      body {
-        background:
-          radial-gradient(circle at 8% 0%, rgba(216, 168, 79, 0.16), transparent 24%),
-          radial-gradient(circle at 92% 10%, rgba(49, 95, 82, 0.08), transparent 28%),
-          linear-gradient(180deg, #fbfaf7 0%, #f7f4ef 100%);
-      }
-
-      .app {
-        width: min(1500px, calc(100vw - 64px));
-        padding: 36px 0 34px;
-      }
-
-      .hero {
-        align-items: flex-start;
-        margin-bottom: 34px;
-      }
-
-      .hero h1 {
-        position: relative;
-        padding-left: 60px;
-        font-size: clamp(44px, 4.6vw, 62px);
-        line-height: 0.98;
-        font-weight: 780;
-      }
-
-      .hero h1::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 50%;
-        width: 48px;
-        height: 48px;
-        transform: translateY(-50%);
-        border-radius: 12px;
-        background: url("icon-180.png") center / contain no-repeat;
-      }
-
-      .hero h1::after {
-        content: none;
-      }
-
-      .subtitle {
-        margin: 13px 0 0 50px;
-        color: #7b7f83;
-        font-size: 20px;
-        line-height: 1.35;
-        font-weight: 520;
-      }
-
-      .subtitle::first-letter {
-        color: inherit;
-      }
-
-      .subtitle strong,
-      .subtitle em {
-        color: var(--accent);
-      }
-
-      .hero-note {
-        margin-top: 8px;
-        font-size: 18px;
-        line-height: 1.32;
-      }
-
-      .workspace {
-        grid-template-columns: minmax(360px, 0.95fr) minmax(620px, 1.65fr);
-        gap: 30px;
-        align-items: start;
-      }
-
-      .panel {
-        border: 1px solid rgba(228, 219, 206, 0.92);
-        border-radius: 24px;
-        background: rgba(255, 255, 255, 0.86);
-        box-shadow: 0 18px 46px rgba(51, 42, 33, 0.08);
-      }
-
-      .input-panel,
-      .result-panel {
-        min-height: 0;
-      }
-
-      .input-panel {
-        padding: 28px;
-      }
-
-      .field-head {
-        display: block;
-        margin-bottom: 24px;
-      }
-
-      .field-head label {
-        color: #1f2624;
-        font-size: 23px;
-        font-weight: 760;
-      }
-
-      .field-copy {
-        margin: 10px 0 0;
-        color: #8a8d8c;
-        font-size: 15px;
-        line-height: 1.45;
-        font-weight: 520;
-      }
-
-      label {
-        color: #34342f;
-        font-size: 14px;
-        font-weight: 720;
-        letter-spacing: 0;
-      }
-
-      textarea,
-      input,
-      select {
-        border-color: #e8ddd0;
-        border-radius: 14px;
-        background: rgba(253, 250, 246, 0.88);
-      }
-
-      input {
-        min-height: 44px;
-      }
-
-      textarea {
-        min-height: 390px;
-        padding: 18px;
-        color: #30302d;
-        font-size: 15px;
-        line-height: 1.62;
-      }
-
-      .actions {
-        gap: 14px;
-        margin-top: 18px;
-      }
-
-      .btn {
-        border-radius: 16px;
-        font-weight: 760;
-      }
-
-      .actions .btn.primary {
-        min-height: 52px;
-        color: #fff;
-        background: linear-gradient(180deg, #346b5b 0%, #235846 100%);
-        box-shadow: 0 18px 32px rgba(35, 88, 70, 0.22);
-      }
-
-      .actions .btn.primary::before {
-        content: "✨";
-      }
-
-      .btn.danger {
-        color: #e35d55;
-        background: rgba(255, 250, 248, 0.9);
-        border-color: #f1d8d2;
-      }
-
-      .btn.light {
-        color: #4c514e;
-        background: #fff;
-      }
-
-      .result-panel {
-        padding: 28px;
-      }
-
-      .result-toolbar {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 18px;
-        align-items: end;
-        margin: 0 0 24px;
-        padding: 0;
-        border: 0;
-      }
-
-      .result-title {
-        display: block;
-      }
-
-      .result-heading {
-        color: #1f2624;
-        font-size: 25px;
-        line-height: 1.2;
-        font-weight: 760;
-      }
-
-      .result-heading::before {
-        content: "📍";
-        margin-right: 11px;
-      }
-
-      .count {
-        min-width: 0;
-        height: auto;
-        padding: 0;
-        border-radius: 0;
-        background: transparent;
-        color: inherit;
-        font-size: inherit;
-      }
-
-      .count::before {
-        content: "（";
-      }
-
-      .count::after {
-        content: "）";
-      }
-
-      .toolbar-actions {
-        justify-content: flex-end;
-        gap: 22px;
-      }
-
-      .tool-btn {
-        min-height: 32px;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        color: #3d7668;
-        font-size: 13px;
-        font-weight: 720;
-      }
-
-      .tool-btn:hover {
-        background: transparent;
-        box-shadow: none;
-        color: #255b4d;
-      }
-
-      .tool-icon {
-        color: currentColor;
-        font-size: 18px;
-      }
-
-      .places-list {
-        padding: 18px 22px;
-        border: 1px solid #eadfce;
-        border-radius: 18px;
-        background: rgba(255, 252, 247, 0.76);
-        box-shadow: none;
-      }
-
-      #poiBody {
-        gap: 0;
-      }
-
-      .place-card {
-        display: grid;
-        grid-template-columns: 58px minmax(0, 1fr) 330px;
-        gap: 18px;
-        align-items: center;
-        padding: 22px 0;
-        border: 0;
-        border-bottom: 1px solid rgba(232, 221, 208, 0.92);
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-
-      .place-card:first-child {
-        padding-top: 8px;
-      }
-
-      .place-card:last-child {
-        border-bottom: 0;
-        padding-bottom: 8px;
-      }
-
-      .place-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 999px;
-        display: grid;
-        place-items: center;
-        background: #e6f1ec;
-        color: #2f6b5c;
-      }
-
-      .place-card:nth-child(3n + 2) .place-icon {
-        background: #f8edd9;
-        color: #7d5b1d;
-      }
-
-      .place-card:nth-child(3n + 3) .place-icon {
-        background: #eef3f6;
-        color: #477085;
-      }
-
-      .place-pin {
-        display: block;
-        font-size: 20px;
-        line-height: 1;
-      }
-
-      .place-main {
-        gap: 4px;
-      }
-
-      .place-head {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .place-name {
-        min-width: 0;
-      }
-
-      .place-name input {
-        min-height: 30px;
-        color: #202624;
-        font-size: 20px;
-        line-height: 1.22;
-        font-weight: 760;
-      }
-
-      .place-card select {
-        min-width: 82px;
-        min-height: 30px;
-        padding: 5px 26px 5px 10px;
-        background: #f6f0e7;
-        font-size: 12px;
-      }
-
-      .place-meta {
-        min-height: 18px;
-        color: #8a8d8c;
-        font-size: 12px;
-      }
-
-      .place-area input {
-        color: #8a8d8c;
-        font-size: 12px;
-      }
-
-      .place-card textarea {
-        min-height: 0;
-        padding: 0;
-        color: #626765;
-        font-size: 14px;
-        line-height: 1.45;
-        resize: none;
-      }
-
-      .place-actions {
-        display: grid;
-        grid-template-columns: 1fr 56px 56px;
-        gap: 14px;
-        align-items: center;
-        align-self: center;
-      }
-
-      .map-link {
-        grid-column: auto;
-        min-height: 40px;
-        padding: 8px 14px;
-        border-radius: 8px;
-        color: #2f6b5c;
-        background: #fff;
-        border: 1px solid rgba(47, 107, 92, 0.42);
-        box-shadow: none;
-        font-size: 14px;
-        font-weight: 760;
-      }
-
-      .place-copy,
-      .place-delete {
-        min-height: 42px;
-        padding: 8px;
-        border-radius: 10px;
-        background: #fff;
-        border: 1px solid rgba(232, 221, 208, 0.95);
-        box-shadow: 0 6px 14px rgba(64, 50, 34, 0.04);
-        font-size: 18px;
-      }
-
-      .place-delete {
-        color: #e45751;
-      }
-
-      .made-with {
-        justify-content: center;
-        margin-top: 22px;
-        color: var(--accent);
-        font-size: 20px;
-        transform: rotate(-1deg);
-      }
-
-      .flight-mark {
-        width: 76px;
-        height: 26px;
-      }
-
-      .flight-mark::before {
-        right: 18px;
-        top: 12px;
-        height: 12px;
-        border-top-width: 1.5px;
-      }
-
-      .flight-mark::after {
-        font-size: 21px;
-      }
-    }
-
-    @media (min-width: 981px) {
-      .result-panel {
-        padding: 26px;
-        background: rgba(255, 255, 255, 0.88);
-        border: 1px solid rgba(224, 216, 204, 0.86);
-        box-shadow: var(--shadow);
-      }
-
-      .result-toolbar {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 18px;
-        margin-bottom: 22px;
-        padding: 0 2px 22px;
-        border-bottom: 1px solid rgba(231, 224, 215, 0.9);
-      }
-
-      .toolbar-actions {
-        justify-content: flex-start;
-      }
-
-      .places-list {
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-
-      #poiBody {
-        gap: 16px;
-      }
-
-      .place-card {
-        grid-template-columns: minmax(0, 1fr) 150px;
-        gap: 22px;
-        padding: 22px;
-        border: 1px solid rgba(231, 224, 215, 0.88);
-        border-radius: 22px;
-        background: linear-gradient(180deg, #fff 0%, #fffdf9 100%);
-        box-shadow: var(--shadow-soft);
-      }
-
-      .place-card:first-child,
-      .place-card:last-child {
-        padding-top: 22px;
-        padding-bottom: 22px;
-      }
-
-      .place-name input {
-        min-height: 34px;
-        font-size: 25px;
-        line-height: 1.15;
-        font-weight: 760;
-      }
-
-      .place-actions {
-        gap: 9px;
-        align-self: stretch;
-        align-content: center;
-      }
-
-      .map-link {
-        min-height: 46px;
-        border-radius: 16px;
-        font-size: 14px;
-        box-shadow: none;
-      }
-    }
-
-    @media (min-width: 981px) {
-      .app {
-        width: min(1500px, calc(100vw - 64px));
-      }
-
-      .workspace {
-        grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.6fr);
-        gap: 24px;
-      }
-
-      .input-panel,
-      .result-panel {
-        border-radius: 24px;
-        background: rgba(255, 255, 255, 0.88);
-      }
-
-      .result-toolbar {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 18px;
-        align-items: end;
-        margin: 0 0 24px;
-        padding: 0;
-        border: 0;
-      }
-
-      .result-title {
-        display: block;
-      }
-
-      .result-heading {
-        color: #1f2624;
-        font-size: 25px;
-      }
-
-      .toolbar-actions {
-        justify-content: flex-end;
-        gap: 22px;
-      }
-
-      .tool-btn {
-        min-height: 32px;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        color: #3d7668;
-        font-size: 13px;
-      }
-
-      .tool-btn:hover {
-        background: transparent;
-        box-shadow: none;
-      }
-
-      .places-list {
-        padding: 18px 22px;
-        border: 1px solid #eadfce;
-        border-radius: 18px;
-        background: rgba(255, 252, 247, 0.76);
-        box-shadow: none;
-      }
-
-      #poiBody {
-        gap: 0;
-      }
-
-      .place-card {
-        grid-template-columns: 52px minmax(0, 1fr) minmax(252px, 292px);
-        gap: 16px;
-        align-items: center;
-        padding: 22px 0;
-        border: 0;
-        border-bottom: 1px solid rgba(232, 221, 208, 0.92);
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-
-      .place-card:first-child {
-        padding-top: 8px;
-      }
-
-      .place-card:last-child {
-        border-bottom: 0;
-        padding-bottom: 8px;
-      }
-
-      .place-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 999px;
-        display: grid;
-        place-items: center;
-        background: #e6f1ec;
-      }
-
-      .place-card:nth-child(3n + 2) .place-icon {
-        background: #f8edd9;
-      }
-
-      .place-card:nth-child(3n + 3) .place-icon {
-        background: #eef3f6;
-      }
-
-      .place-head {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-      }
-
-      .place-name input {
-        min-height: 30px;
-        font-size: 20px;
-      }
-
-      .place-card textarea {
-        min-height: 26px;
-        color: #626765;
-        font-size: 14px;
-        line-height: 1.45;
-      }
-
-      .place-actions {
-        grid-template-columns: minmax(130px, 1fr) 50px 50px;
-        gap: 10px;
-        align-items: center;
-      }
-
-      .map-link {
-        grid-column: auto;
-        min-height: 40px;
-        border-radius: 8px;
-        color: #2f6b5c;
-        background: #fff;
-        border: 1px solid rgba(47, 107, 92, 0.42);
-        box-shadow: none;
-      }
-
-      .place-copy,
-      .place-delete {
-        min-height: 42px;
-        border-radius: 10px;
-      }
-    }
-
-    @media (max-width: 980px) {
-      .app {
-        width: min(100vw - 20px, 760px);
-        padding-top: 34px;
-      }
-
-      .hero,
-      .workspace {
-        display: block;
-      }
-
-      .hero-note {
-        display: none;
-      }
-
-      .made-with {
-        margin-top: 18px;
-        font-size: 18px;
-      }
-
-      .flight-mark {
-        width: 58px;
-      }
-
-      .status {
-        margin-top: 12px;
-        white-space: normal;
-      }
-
-      .input-panel {
-        position: static;
-        margin-bottom: 14px;
-      }
-
-      .place-card {
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-
-      textarea {
-        min-height: 300px;
-      }
-
-      .result-toolbar {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .actions .btn,
-      .toolbar-actions .btn {
-        width: 100%;
-      }
-
-      .toolbar-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .tool-btn {
-        min-width: 0;
-      }
-    }
-
-    @media (max-width: 768px) {
-      body {
-        background: var(--bg);
-      }
-
-      .app {
-        width: 100%;
-        padding: 14px 12px 24px;
-      }
-
-      .hero {
-        margin-bottom: 12px;
-      }
-
-      h1 {
-        font-size: 35px;
-        line-height: 1;
-      }
-
-      .subtitle {
-        margin-top: 7px;
-        font-size: 15px;
-        line-height: 1.35;
-        font-weight: 560;
-      }
-
-      .status {
-        margin-top: 8px;
-        font-size: 12px;
-      }
-
-      .panel {
-        border-radius: 18px;
-      }
-
-      .input-panel,
-      .places-list {
-        padding: 16px;
-      }
-
-      .result-panel {
-        padding: 0;
-      }
-
-      textarea {
-        min-height: 220px;
-        padding: 14px;
-        font-size: 14px;
-      }
-
-      .field-head {
-        display: block;
-        margin-bottom: 12px;
-      }
-
-      .field-head label {
-        font-size: 21px;
-      }
-
-      .city-row {
-        margin-top: 14px;
-      }
-
-      .city-row .btn {
-        width: 100%;
-        min-height: 48px;
-      }
-
-      .actions {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin-top: 12px;
-      }
-
-      .actions .btn {
-        min-height: 40px;
-        padding: 9px 10px;
-        font-size: 13px;
-        background: rgba(255, 255, 255, 0.72);
-        color: var(--ink);
-        border: 1px solid var(--line);
-        box-shadow: none;
-      }
-
-      .actions .btn.primary {
-        grid-column: 1 / -1;
-        min-height: 48px;
-        color: #fff;
-        background: linear-gradient(180deg, #346b5b 0%, #235846 100%);
-        border-color: transparent;
-        box-shadow: 0 14px 24px rgba(35, 88, 70, 0.2);
-      }
-
-      .actions .btn.danger {
-        color: var(--danger);
-        background: #fff7f5;
-      }
-
-      .result-toolbar {
-        gap: 14px;
-        margin-bottom: 12px;
-      }
-
-      .result-title {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-      }
-
-      .result-heading {
-        font-size: 25px;
-      }
-
-      .toolbar-actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        width: 100%;
-      }
-
-      .tool-btn {
-        min-height: 46px;
-        padding: 7px 8px;
-        border: 1px solid var(--line);
-        background: #fff;
-        font-size: 12px;
-        border-radius: 12px;
-        flex-direction: row;
-      }
-
-      .tool-icon {
-        font-size: 17px;
-      }
-
-      .count {
-        position: absolute;
-        top: 18px;
-        right: 18px;
-        min-width: 34px;
-      }
-
-      .btn,
-      .btn.icon {
-        width: 100%;
-      }
-
-      .place-card {
-        gap: 14px;
-        padding: 16px 0;
-        margin: 0;
-        border: 1px solid var(--line);
-        border-width: 0 0 1px;
-        border-radius: 0;
-        background: #fff;
-        box-shadow: none;
-      }
-
-      .place-card:first-child {
-        padding-top: 16px;
-      }
-
-      .place-card:last-child {
-        padding-bottom: 16px;
-      }
-
-      .place-main {
-        gap: 8px;
-      }
-
-      .place-head {
-        align-items: center;
-        gap: 8px;
-      }
-
-      .place-name input {
-        min-height: 24px;
-        font-size: 21px;
-        line-height: 1.2;
-      }
-
-      .place-card input,
-      .place-card select,
-      .place-card textarea {
-        border-color: transparent;
-        background: transparent;
-        box-shadow: none;
-      }
-
-      .place-card select {
-        min-width: 92px;
-        max-width: 120px;
-        min-height: 32px;
-        padding: 5px 28px 5px 12px;
-        background: #f6f0e7;
-        font-size: 12px;
-      }
-
-      .place-meta,
-      .place-area input,
-      .place-card textarea {
-        font-size: 15px;
-      }
-
-      .place-card textarea {
-        min-height: 0;
-        line-height: 1.58;
-        resize: none;
-      }
-
-      .place-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        align-self: stretch;
-      }
-
-      .map-link {
-        grid-column: 1 / -1;
-        min-height: 48px;
-        padding: 10px 14px;
-        flex-direction: row;
-        gap: 7px;
-        font-size: 15px;
-        border-radius: 14px;
-      }
-
-      .place-copy,
-      .place-delete {
-        min-height: 38px;
-        padding: 7px;
-        font-size: 17px;
-        background: transparent;
-        box-shadow: none;
-      }
-
-    }
-    /* Keep the type close to the place details while leaving the action rail compact. */
-    .place-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .place-head .place-name {
-      flex: 1 1 260px;
-      min-width: 0;
-      width: auto;
-    }
-
-    .place-head .place-name textarea {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      min-height: 30px;
-      padding: 0;
-      resize: none;
-      overflow: hidden;
-      color: #202624;
-      font-size: 20px;
-      line-height: 1.22;
-      font-weight: 760;
-      white-space: pre-wrap;
-    }
-
-    .place-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 18px;
-    }
-
-    .place-area {
-      min-width: 0;
-    }
-
-    .place-card .place-type {
-      position: relative;
-      flex: 0 0 auto;
-    }
-
-    .place-card .place-type::after {
-      right: 12px;
-      width: 7px;
-      height: 7px;
-      border-width: 0 2px 2px 0;
-      transform: translateY(-65%) rotate(45deg);
-    }
-
-    .place-card .place-type select {
-      width: auto;
-      min-width: 82px;
-      max-width: none;
-      min-height: 30px;
-      padding: 5px 29px 5px 12px;
-      border: 0;
-      border-radius: 999px;
-      background: #f6f0e7;
-      color: #4d4a43;
-      font-size: 12px;
-      font-weight: 650;
-      line-height: 1.35;
-      text-align: center;
-      text-align-last: center;
-    }
-
-    .place-card .place-type select:focus {
-      background: #f6f0e7;
-      box-shadow: none;
-      color: var(--accent);
-    }
-
-    .place-actions {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 8px;
-    }
-
-    .place-actions .map-link {
-      grid-column: 1 / -1;
-    }
-
-    .actions .ocr-trigger {
-      grid-column: 1 / -1;
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      color: #4c514e;
-      font-size: 13px;
-      font-weight: 650;
-    }
-
-    .ocr-trigger small {
-      color: #8a8d8c;
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    .minor-actions {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: #b1aaa0;
-      font-size: 13px;
-    }
-
-    .text-action {
-      padding: 4px;
-      border: 0;
-      background: transparent;
-      color: #666b68;
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .text-action:hover {
-      color: var(--accent);
-    }
-
-    .text-action.danger-text {
-      color: #bd665d;
-    }
-
-    .ocr-retry {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      margin-top: 10px;
-      color: #89847c;
-      font-size: 12px;
-    }
-
-    .ocr-retry.hidden {
-      display: none;
-    }
-
-    .ocr-retry button {
-      padding: 3px 7px;
-      border: 0;
-      border-radius: 7px;
-      background: transparent;
-      color: #517469;
-      font: inherit;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .ocr-retry button:hover {
-      background: #eef4f1;
-    }
-
-    @media (min-width: 981px) {
-      .place-card {
-        grid-template-columns: 52px minmax(0, 1fr) 184px;
-      }
-
-      .place-actions {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 8px;
-      }
-
-      .place-actions .map-link {
-        grid-column: 1 / -1;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .place-meta {
-        gap: 8px;
-      }
-
-      .place-card .place-type select {
-        font-size: 12px;
-      }
-    }
-
-    .map-provider-control {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 42px;
-      padding: 0 10px 0 12px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 680;
-    }
-
-    .map-provider-control select {
-      min-height: 30px;
-      padding: 4px 24px 4px 4px;
-      border: 0;
-      border-radius: 0;
-      background-color: transparent;
-      color: var(--ink);
-      font: inherit;
-      appearance: auto;
-    }
-
-    @media (max-width: 700px) {
-      .map-provider-control {
-        grid-column: 1 / -1;
-        justify-content: space-between;
-      }
-    }
-  
-    /* === Editorial Unified Visual Polish (harmonized with my-travel-journal) === */
-    :root {
-      --bg: #f7f5f0;
-      --panel: #fdfcf9;
-      --ink: #1f241f;
-      --muted: #6f7368;
-      --faint: #989b91;
-      --line: #e4e1d8;
-      --soft: #efede6;
-      --soft-2: #f9f7f2;
-      --accent: #3d5a47;
-      --accent-soft: #e9efe9;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 7px;
-      --shadow: 0 8px 28px rgba(31, 36, 31, 0.05);
-      --shadow-soft: 0 3px 12px rgba(31, 36, 31, 0.04);
-      --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
-    }
-    body { background: var(--bg); color: var(--ink); }
-    .app { padding: 32px 0 40px; }
-    .hero {
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid var(--line);
-      align-items: flex-end;
-    }
-    h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(30px, 3.8vw, 42px);
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      line-height: 1.15;
-    }
-    .subtitle { font-size: 14px; color: var(--muted); margin-top: 6px; }
-    .hero-note {
-      font-family: var(--font-serif);
-      font-size: 14px;
-      color: var(--muted);
-      transform: none;
-      letter-spacing: 0.4px;
-      line-height: 1.5;
-      text-align: right;
-    }
-    .hero-note::after { display: none; }
-    .panel { border: 1px solid var(--line); box-shadow: var(--shadow-soft); }
-    .result-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
-    .result-heading { white-space: nowrap; }
-    .toolbar-actions { flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
-    .tool-btn { font-size: 12.5px; padding: 6px 10px; }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0 14px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-    .filter-bar.hidden { display: none; }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .filter-chip {
-      border: 1px solid var(--line);
-      background: var(--soft-2);
-      color: var(--muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-    .filter-chip:hover { color: var(--ink); border-color: #cbc7bb; }
-    .filter-chip.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .selection-bar { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
-    .selection-bar button { background: transparent; color: var(--muted); padding: 2px 6px; border-radius: 5px; font-size: 12px; }
-    .selection-bar button:hover { background: var(--soft); color: var(--ink); }
-    .selection-bar .danger-text:hover { color: var(--danger); }
-    .place-check { display: flex; align-items: center; justify-content: center; padding-top: 6px; }
-    .place-check input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
-    .place-card.is-unchecked { opacity: 0.56; }
-
-  </style>
+:root{--ink:#242d26;--green:#355743;--paper:#fcfbf7;--line:#d8d9cf;--muted:#72766e;--red:#aa492d}
+*{box-sizing:border-box}
+[hidden],.hidden,.tool-icon,.empty-icon,.ocr-trigger small{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+input,textarea,select,button{font:inherit;color:inherit;background:transparent;border:none;border-radius:0;min-width:0;padding:0}
+input,textarea{width:100%;display:block}
+button,a,select{cursor:pointer;color:var(--green);text-decoration:none}
+button:hover,a:hover{color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #668270;outline-offset:3px}
+h1,h2,p{margin:0}
+.app{max-width:1250px;width:90%;margin:0 auto;padding:38px 0}
+.hero,.field-head,.result-toolbar,.actions,.city-row,.toolbar-actions,.filters,.place-head,.place-actions,.link-drawer-head,.minor-actions{display:flex;align-items:center;gap:18px}
+.hero,.field-head,.result-toolbar,.link-drawer-head{justify-content:space-between}
+.hero{border-bottom:1.5px solid var(--ink);padding-bottom:24px;align-items:end}
+h1{font:normal clamp(42px,5vw,72px)/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+h1 i{font-weight:400;color:var(--green)}
+/* A World Away · OrchidLab handwritten signature */
+/* Bundled Caveat subset (only the orchidlab wordmark). No external font request.
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face {
+  font-family: "Orchidlab Signature";
+  src: url("data:font/ttf;base64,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AAEAAAAMAAMABgAcABwAHAAcABwAMgABAEIAAAABAAAADQABAAkAAQAGAAgACgAPABEAEwAYABoAAQAGAAsADAANAA4AEAASAAEABgACAAMABAAFAAcACQADAAEBRgABAUYAAAABAAAAAgADAAEBKgABATQAAAABAAAAAwADAAIA8AEiAAEBIgAAAAEAAAAEAAMAAgDcAQQAAQEOAAAAAQAAAAUAAwADAMgAyAD6AAEA+gAAAAEAAAAGAAMAAwCyALIA2gABAOQAAAABAAAABwADAAQAnACcAJwAzgABAM4AAAABAAAACAADAAQAhACEAIQArAABALYAAAABAAAACQADAAUAbABsAGwAbACeAAEAngAAAAEAAAAKAAMABQBSAFIAUgBSAHoAAQCEAAAAAQAAAAsAAwAGADgAOAA4ADgAOABqAAEAagAAAAEAAAAMAAMABgAcABwAHAAcABwARAABAE4AAAABAAAADQABABIAAgADAAQABQAHAAkACwAMAA0ADgAQABIAFAAVABYAFwAZABsAAQADAAoADwARAAEAAwABAAYACAABAAAAAQAIAAEAFAAJAAEAAAABAAgAAQAGABIAAgABAAEACQAAAAAAAQABAAgAAQAAABQAAQAAABwAAndnaHQBAAAAAAIAAwAAAAIBAQGQAAACvAAAAAA=") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.brand {
+  display: block;
+  margin-left: auto;
+  font: 400 28px/1.05 "Orchidlab Signature", "Segoe Print", cursive;
+  letter-spacing: -0.3px;
+  color: #a44a3c;
+  width: fit-content;
+}
+
+.status{margin-top:8px;font-size:12px;color:var(--muted);max-width:340px;text-align:right}
+.workspace{display:grid;grid-template-columns:39% 1fr;margin-top:32px;min-height:530px}
+.panel,.place-main,.place-name{min-width:0}
+.input-panel{padding-right:4vw;border-right:1px solid var(--line)}
+.result-panel{padding-left:4vw}
+.field-head,.result-toolbar{height:40px;margin-bottom:20px}
+.field-head label,h2{font-size:21px;letter-spacing:.02em;font-weight:600}
+.count{font:italic 19px Georgia,serif;color:var(--red);margin-left:4px}
+.city-row{gap:12px;border-bottom:1px solid var(--line);padding:9px 0;white-space:nowrap}
+.city-row label,.map-provider-control span{color:var(--muted)}
+.city-row input{font-size:15px}
+::placeholder{color:#8a8d84;opacity:1}
+#sourceText{margin:12px 0 0;padding:6px 0;resize:vertical;height:268px;min-height:145px;font-size:16px;line-height:32px;background:radial-gradient(circle,var(--dot,#cbd0c5) .8px,transparent 1.2px) 0 6px/16px 16px local}
+#sourceText:not(:placeholder-shown){--dot:#dfe2d8}
+#sourceText:focus,#cityInput:focus{outline:none}
+.city-row:focus-within{border-color:var(--green)}
+.actions{flex-wrap:wrap;margin-top:20px;gap:16px;justify-content:space-between}
+.mode{display:flex;align-items:center;gap:8px;font-size:13px;flex-basis:100%;cursor:pointer}
+.mode input{width:auto;accent-color:var(--green)}
+.primary{background:var(--green);color:white;padding:11px 22px;border-radius:3px;font-weight:500;font-size:15px}
+.primary:hover{background:#233e30;color:white}
+.primary:after{content:"⟶";margin-left:22px}
+.ocr-trigger:before{content:"＋";margin-right:5px}
+.minor-actions{font-size:13px;gap:12px}
+.danger-text,.place-delete{color:var(--muted)}
+.ocr-retry,.empty-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.map-provider-control{display:flex;gap:8px;font-size:13px}
+.filters{padding:8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.filters select{flex:none}
+.toolbar-actions{gap:22px;margin:12px 0;flex-wrap:wrap;font-size:13px}
+#addBtn{margin-left:auto}
+#addBtn:before{content:"＋"}
+.result-panel:has(#filters[hidden]) .toolbar-actions{justify-content:end;margin:0}
+
+.empty{text-align:center;padding:clamp(35px,8vh,100px) 0}
+.cafe{width:min(285px,78%);display:block;margin:0 auto 24px}
+.empty-title{font:normal 22px/1.4 Georgia,"Songti SC",serif}
+.empty-copy{color:var(--muted);margin:10px 0 20px}
+#demo{border-bottom:1px solid currentColor;color:var(--red);padding:2px 0}
+.place-card{display:grid;grid-template-columns:26px 1fr auto;gap:12px;padding:22px 0;border-top:1px solid var(--line)}
+.place-pin{font:italic 17px/28px Georgia;color:var(--red)}
+.place-name{flex:1}
+.place-card textarea{resize:none;overflow:hidden}
+.place-name textarea{font:normal 23px/1.22 Georgia,"Songti SC",serif;letter-spacing:-.025em}
+.place-type,.place-area,.place-actions{font-size:13px}
+.place-area input{color:var(--muted);margin:5px 0}
+.place-card textarea[data-field=reason]{color:#555b54;line-height:1.75}
+.place-actions{align-self:start;justify-content:end;flex-wrap:wrap;width:112px;gap:12px}
+.map-link{display:flex;justify-content:flex-end;gap:6px;width:100%;white-space:nowrap}
+.place-copy,.place-delete{font-size:16px;width:28px}
+.link-drawer{padding:14px;background:#f0f1e9;margin-bottom:12px}
+.bulk-map-link{display:flex;gap:14px;padding-top:12px;overflow-wrap:anywhere}
+.bulk-map-link small{display:block}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);padding:12px 20px;color:white;border-radius:4px;width:max-content;max-width:94vw}
+#undo{margin-left:16px;color:#f2d29e}
+@media(max-width:950px){
+.app{max-width:700px;padding-top:22px}
+.workspace{display:block;margin-top:18px}
+.input-panel,.result-panel{padding:0;border:none}
+.result-panel{margin-top:28px;border-top:1px solid var(--ink);padding-top:16px}
+.field-head,.result-toolbar{margin-bottom:8px}
+#sourceText{height:172px}
+.city-row input,.place-area input,.filters input{font-size:16px}
+.empty{padding:22px 0}
+}
+@media(max-width:600px){
+.hero{align-items:center;padding-bottom:14px;gap:8px;flex-wrap:wrap}
+h1{font-size:clamp(30px,9vw,42px)}
+.brand{font-size:25px}
+.status{display:none}
+.status.live{display:block;text-align:left}
+.hero:has(.live)>div{display:contents}
+.hero:has(.live) .status{flex-basis:100%}
+.field-head label,h2{font-size:18px}
+.toolbar-actions,.filters,.result-toolbar{gap:10px;font-size:12px}
+.place-card{grid-template-columns:1fr;padding:16px 0;gap:7px}
+
+.place-actions{width:auto;justify-content:start}
+.map-link{width:auto;margin-right:auto}
+.place-name textarea{font-size:20px}
+.place-copy,.place-delete{height:36px;width:36px}
+.filters input{width:0;flex:1}
+.map-provider-control span{display:none}
+}
+
+/* Selected places and walking directions */
+.toolbar-actions{gap:8px 16px}
+#chooseLabel,.place-icon,#batch{display:flex;align-items:center;gap:6px}
+#chooseLabel,.place-icon{cursor:pointer;min-height:32px}
+.place-icon{align-self:start}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--green);margin:0;cursor:pointer}
+#batch{gap:8px 16px;padding:10px 0;flex-wrap:wrap;border-top:1px solid var(--line);font-size:14px}
+#deletePicked{color:var(--red);margin-left:auto}
+#scope{font-weight:600}
+#routeDialog{width:min(92vw,460px);padding:22px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+#routeDialog::backdrop{background:#192e265c}
+#routeDialog header,#stops li{display:flex;align-items:center;justify-content:space-between}
+#routeDialog p,.ocr-help{font-size:13px;color:var(--muted);margin-top:10px}
+#stops{padding:0;list-style:none}
+#stops li{border-bottom:1px solid var(--line);padding:6px 0;cursor:grab}
+#stops span{flex:1;overflow-wrap:anywhere}
+#routeDialog button{width:40px;height:40px;font-size:20px}
+#goWalk{display:block;text-align:center;background:var(--green);padding:10px;color:white}
+#ocrProgress{font-size:13px;margin-top:10px;color:var(--green)}
+#cancelOcr{text-decoration:underline;margin-left:12px}
+@media(max-width:600px){
+  .place-card{grid-template-columns:22px minmax(0,1fr)}
+  .place-actions{grid-column:2}
+  .toolbar-actions{gap:4px 10px}
+  .toolbar-actions button,#batch button{min-height:36px}
+  .place-icon{min-height:26px}
+}
+
+.local-name{color:var(--green);font-size:14px}
+#batch:not([hidden]){position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+#notice{z-index:4}
+#notice[hidden]{pointer-events:none}
+</style>
 </head>
 <body>
   <main class="app">
     <section class="hero" aria-labelledby="pageTitle">
-      <div>
-        <h1 id="pageTitle">Guide to Maps</h1>
-        <p class="subtitle">把任意旅行攻略与截图，一键变成高德 / Google Maps 清单与手账地点。</p>
-      </div>
-      <div class="hero-note">旅途灵感，一键落图</div>
-      <div class="status" id="saveStatus">已准备</div>
+      <h1 id="pageTitle">Guide <i>to Maps</i></h1>
+      <div><div class="brand">orchidlab</div><div class="status" id="saveStatus" role="status">第一阶段预览 · 仅保存在当前浏览器</div></div>
     </section>
 
     <section class="workspace">
       <div class="panel input-panel">
         <div class="field-head">
-          <label for="sourceText">✨ 粘贴旅行攻略</label>
-          <p class="field-copy">从任意攻略、笔记或文章中提取地点</p>
+          <label for="sourceText">旅行攻略</label>
+          <div class="minor-actions">
+            <button id="sampleBtn">试用示例</button>
+            <button class="danger-text" id="clearBtn">全部清空</button>
+          </div>
         </div>
         <div class="city-row">
           <label for="cityInput">城市（可选）</label>
-          <input id="cityInput" type="text">
+          <input id="cityInput" placeholder="例如 巴黎、尾道" type="text">
         </div>
-        <textarea id="sourceText" placeholder="粘贴小红书、博客、Reddit、公众号或 ChatGPT 旅行内容。&#10;我会提取地点，并生成地图链接。"></textarea>
-
+        <textarea id="sourceText" placeholder="在这里粘贴攻略或旅行笔记…"></textarea>
         <div class="actions">
+          <label class="mode" id="mode" hidden><input type="checkbox" id="appendMode" checked>追加到清单，跳过同名同区域的地点</label>
           <button class="btn primary" id="extractBtn" type="button">提取地点</button>
           <button class="btn light ocr-trigger" id="imageOcrBtn" type="button">
-            <span>上传截图识别</span><small>支持多图 · ⌘V 直接粘贴</small>
+            <span>上传截图</span><small>自动识别语言</small>
           </button>
-          <div class="minor-actions">
-            <button class="text-action" id="sampleBtn" type="button">填入示例</button>
-            <span aria-hidden="true">·</span>
-            <button class="text-action danger-text" id="clearBtn" type="button">清空</button>
-          </div>
         </div>
         <input id="imageOcrInput" type="file" accept="image/*" multiple hidden>
+        <p class="ocr-help">可粘贴截图或一次上传多张，在浏览器内识别。</p>
+        <div id="ocrProgress" hidden><span role="status" id="ocrText"></span><button id="cancelOcr">取消</button></div>
         <div class="ocr-retry hidden" id="ocrRetry">
           <span>识别不准？</span>
           <button type="button" data-ocr-language="chi_sim+eng">中文</button>
@@ -2272,35 +304,52 @@
           <div class="result-title">
             <h2 class="result-heading" id="resultHeading">地点清单 <span class="count" id="poiCount">0</span></h2>
           </div>
-          <div class="toolbar-actions">
             <label class="map-provider-control" for="mapProvider"><span>地图</span><select id="mapProvider" aria-label="地图服务"><option value="auto">智能选择</option><option value="amap">高德地图</option><option value="google">Google Maps</option></select></label>
-            <button class="tool-btn" id="routeBtn" type="button" title="将勾选的 2–8 个地点生成 Google Maps 步行路线"><span class="tool-icon">⇢</span><span>步行路线</span></button>
-            <button class="tool-btn" id="kmlBtn" type="button" title="导出 KML，可直接导入 Google My Maps / Organic Maps"><span class="tool-icon">📍</span><span>导出 KML</span></button>
-            <button class="tool-btn" id="journalJsonBtn" type="button" title="复制为 my-travel-journal 兼容的 POI JSON"><span class="tool-icon">{ }</span><span>手账 JSON</span></button>
+          </div>
+        <div class="filters" id="filters" hidden>
+          <input type="search" id="searchBox" placeholder="搜索地点、区域或推荐理由" aria-label="搜索清单">
+          <select id="category" aria-label="按类型筛选"><option value="">全部类型</option></select>
+          <button class="text-action" id="resetFilter">重置</button>
+        </div>
+        <div id="batch" hidden>
+          <span id="scope"></span><button id="deselect">取消选择</button>
+          <button id="walk">步行路线</button><button id="deletePicked">删除选中</button>
+        </div>
+        <div class="toolbar-actions">
+            <label id="chooseLabel"><input id="chooseAll" type="checkbox">全选</label>
             <button class="tool-btn" id="csvBtn" type="button"><span class="tool-icon">⇩</span><span>导出 CSV</span></button>
-            <button class="tool-btn" id="copyLinksBtn" type="button"><span class="tool-icon">⧉</span><span>复制链接</span></button>
-            <button class="tool-btn" id="openAllBtn" type="button"><span class="tool-icon">↗</span><span>分批打开</span></button>
-            <button class="tool-btn" id="addBtn" type="button"><span class="tool-icon">＋</span><span>新增</span></button>
-          </div>
+            <button class="tool-btn" id="copyLinksBtn" type="button"><span class="tool-icon">⧉</span><span>复制全部</span></button>
+            <button class="tool-btn" id="openAllBtn" type="button"><span class="tool-icon">↗</span><span>打开全部</span></button>
+            <button class="tool-btn" id="addBtn" type="button"><span class="tool-icon">＋</span><span>新增地点</span></button>
         </div>
-
-        <div class="filter-bar hidden" id="filterBar">
-          <div class="filter-chips" id="filterChips"></div>
-          <div class="selection-bar">
-            <span id="selectedCount"></span>
-            <button type="button" id="toggleSelectAllBtn">全选</button>
-            <button type="button" class="danger-text" id="deleteSelectedBtn">删除选中</button>
-          </div>
-        </div>
+        <p id="noResults" hidden>没有匹配的地点，试试其他关键词或重置筛选。</p>
         <div class="places-list" id="tableWrap">
           <div class="link-drawer hidden" id="linkDrawer"></div>
           <div id="poiBody"></div>
         </div>
         <div class="empty" id="emptyState">
           <div id="emptyInitial">
-            <div class="empty-icon">📍</div>
-            <p class="empty-title">粘贴一篇旅行攻略开始。</p>
-            <p class="empty-copy">我们会帮你提取咖啡店、餐厅、商店、景点和酒店。</p>
+<svg class="cafe" viewBox="0 0 310 172" fill="none" stroke="#374d40" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" aria-hidden="true">
+<defs>
+ <g id="chair"><path d="M0 0q-2-19 11-18Q24-19 22 0l-3 15H3Zm2-6 18 13M20-6 3 7M0 15q12-2 23 0l-1 3H1Zm4 4-3 18m17-18 4 18M5 23l13 10M18 23 4 33"/></g>
+ <g id="stripe"><path d="M0 0h13v-29H0Z" fill="#b85737" stroke="none"/><path d="M0 0v4a6.5 6.5 0 0 0 13 0V0" stroke="#b85737" fill="#b85737"/><path d="M13 0v4a6.5 6.5 0 0 0 13 0V0"/></g>
+</defs>
+<path d="M18 154q125-3 270 0m-223 5 94-1m36 3 66-2M51 148V16l208-2v133M48 40h216M47 13l216-2M56 19l1 17m197-18v19"/>
+<text x="154" y="33" text-anchor="middle" stroke="none" fill="#374d40" font-size="16" font-family="Georgia,serif" letter-spacing="5">CAFÉ</text>
+<path d="M63 74v63h89V74m-85 0v47h80V75m-52 2v44m26-43v43m-54-30h80m-62 7-12 12m14-7-8 8m58-13-14 15m57-34v68h44V77m-39 3v40h34V80m-31 48h28v15h-28zM175 151v-4h54v4M211 117v-5M64 141h92M232 82h16v42h-16z"/>
+<path d="M57 41h193l16 29H42Z" fill="#fcfbf7"/>
+<clipPath id="awning"><path d="M57 41h193l16 29v12H42V70Z"/></clipPath><g clip-path="url(#awning)"><g transform="translate(43 70)"><use href="#stripe"/><use href="#stripe" x="26"/><use href="#stripe" x="52"/><use href="#stripe" x="78"/><use href="#stripe" x="104"/><use href="#stripe" x="130"/><use href="#stripe" x="156"/><use href="#stripe" x="182"/><path d="M208 0v5q7 10 14-1v-4l-15-28h-12z" fill="#b85737" stroke="none"/></g>
+</g><path d="M42 70h224M75 122h70" />
+<g fill="#fcfbf7">
+<use href="#chair" transform="translate(62 117) rotate(-7)"/><use href="#chair" transform="translate(135 114) rotate(6)"/>
+<ellipse cx="109" cy="122" rx="23" ry="3"/><path d="M107 125v23l-12 4h29l-12-4v-23m-10-13q0 10 6 9t6-9zm13 1q7-1-1 5M261 127l4 24h17l4-24Z"/>
+<path d="M273 127q-27-4-16-17-9-10 3-13-5-11 5-12 10-26 17 0 10 0 5 12 13 5 3 15 5 12-17 15Z" fill="#e0e5d7"/>
+<path d="M273 126V93m0 25 10-13m-10 5-9-10M27 149l8-32h20l3 32m-24-31 4 31m-6-6h21l-2-21H36Zm7-16h8m-9 4h8m-9 4h7"/>
+</g></svg>
+
+            <p class="empty-title">还没有地点</p>
+            <p class="empty-copy">粘贴攻略或上传截图，提取后就能在地图中打开。</p>
+            <button id="demo" type="button">试试巴黎的三家咖啡店 ↗</button>
           </div>
           <div class="hidden" id="emptyNoMatch">
             <div class="empty-icon">🔎</div>
@@ -2312,13 +361,17 @@
             </div>
           </div>
         </div>
-        <div class="made-with"><span class="made-text">Made with <span class="love-word">love</span> for travelers.</span><span class="flight-mark" aria-hidden="true"></span></div>
       </div>
     </section>
   </main>
+  <dialog id="routeDialog" aria-labelledby="routeTitle">
+    <header><h2 id="routeTitle">步行路线</h2><button id="closeRoute" aria-label="关闭">×</button></header>
+    <p>按勾选顺序排列，可拖动或用箭头调整。请在地图中核对同名地点。</p>
+    <ol id="stops"></ol><a target="_blank" rel="noopener" id="goWalk"></a>
+  </dialog><div id="notice" hidden role="status"><span></span><button id="undo">撤销</button></div>
 
   <script>
-    const STORAGE_KEY = "travel-poi-extractor-v1";
+const GuideExtractor = (() => {
     const TYPES = ["咖啡", "餐厅", "景点", "酒店", "购物", "其他"];
     const TYPE_KEYWORDS = [
       ["咖啡", ["咖啡", "珈琲", "☕", "cafe", "café", "coffee", "拿铁", "烘焙", "甜品"]],
@@ -2332,47 +385,6 @@
       /([A-Za-zÀ-ÿ'’.\-\s]+(?:Street|St\.|Rue|Avenue|Ave\.|Road|Rd\.|Lane|Plaza|Square|Market))/i,
       /(?:坐落在|位于|位置在|靠近|附近是|在)([\u4e00-\u9fa5A-Za-zÀ-ÿ'’.\-\s]{2,24}?(?:区|街|附近|周边|路|广场|商圈|车站|花园|公园|宫|馆|站))/
     ];
-    const SAMPLE_TEXT = `🤍Partisan Café Artisanal
-玛黑区的时髦人有一半都在这家咖啡店，时尚浓度超高。
-
-🤍Cafe Verlet
-1880年营业至今的百年咖啡馆，坐落在著名的Rue Saint-Honoré街，是巴黎最古老的自烘焙咖啡店之一。
-
-🤍Motors Coffee
-这家咖啡店的受众会比较年轻化，位置在Châtelet - Les Halles附近，是一间将机车元素、街头潮流完美融合的时尚咖啡馆。`;
-
-    const sourceText = document.querySelector("#sourceText");
-    const cityInput = document.querySelector("#cityInput");
-    const mapProviderInput = document.querySelector("#mapProvider");
-    const saveStatus = document.querySelector("#saveStatus");
-    const imageOcrBtn = document.querySelector("#imageOcrBtn");
-    const imageOcrInput = document.querySelector("#imageOcrInput");
-    const ocrRetry = document.querySelector("#ocrRetry");
-    const poiBody = document.querySelector("#poiBody");
-    const poiCount = document.querySelector("#poiCount");
-    const emptyState = document.querySelector("#emptyState");
-    const emptyInitial = document.querySelector("#emptyInitial");
-    const emptyNoMatch = document.querySelector("#emptyNoMatch");
-    const tableWrap = document.querySelector("#tableWrap");
-    const linkDrawer = document.querySelector("#linkDrawer");
-
-    let pois = [];
-    let hasFailedExtraction = false;
-    let ocrScriptPromise = null;
-    let ocrBusy = false;
-    let lastOcrFile = null;
-    let activeTypeFilter = "全部";
-    let openBatchOffset = 0;
-    const filterBar = document.querySelector("#filterBar");
-    const filterChips = document.querySelector("#filterChips");
-    const selectedCountEl = document.querySelector("#selectedCount");
-    const toggleSelectAllBtn = document.querySelector("#toggleSelectAllBtn");
-    const deleteSelectedBtn = document.querySelector("#deleteSelectedBtn");
-    const kmlBtn = document.querySelector("#kmlBtn");
-    const journalJsonBtn = document.querySelector("#journalJsonBtn");
-    const routeBtn = document.querySelector("#routeBtn");
-    let mapProvider = "auto";
-
     function uid() {
       return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     }
@@ -3656,155 +1668,69 @@
 
     function mapSearchQuery(poi) {
       const area = usablePoiArea(poi);
-      return [poi.name, area].filter(Boolean).join(" ");
+      return [poi.localName || poi.name, area].filter(Boolean).join(" ");
     }
 
     function looksLikeMainlandChinaLocation(poi) {
-      const text = [poi.name, poi.area, cityInput.value].filter(Boolean).join(" ");
+      const text = [poi.name, poi.area].filter(Boolean).join(" ");
       if (/(?:中国|中国大陆|内地|港澳台)/.test(text)) return /(?:中国|中国大陆|内地)/.test(text);
       return /(北京|上海|广州|深圳|杭州|成都|重庆|武汉|西安|南京|苏州|厦门|长沙|昆明|青岛|大连|天津|郑州|宁波|福州|济南|合肥|无锡|佛山|东莞|珠海|哈尔滨|沈阳|贵阳|南昌|太原|石家庄|兰州|乌鲁木齐|拉萨|海口|三亚|桂林|洛阳|泉州|嘉兴|绍兴|常州|扬州|丽江|大理|张家界|黄山|河北|山西|辽宁|吉林|黑龙江|江苏|浙江|安徽|福建|江西|山东|河南|湖北|湖南|广东|海南|四川|贵州|云南|陕西|甘肃|青海|台湾|内蒙古|广西|西藏|宁夏|新疆)/.test(text);
     }
 
-    function mapProviderFor(poi) {
+    function mapProviderFor(poi, mapProvider = "auto") {
       if (mapProvider !== "auto") return mapProvider;
       return looksLikeMainlandChinaLocation(poi) ? "amap" : "google";
     }
 
-    function mapProviderLabel(poi) {
-      return mapProviderFor(poi) === "amap" ? "高德地图" : "Google Maps";
+    function mapProviderLabel(poi, provider) {
+      return mapProviderFor(poi, provider) === "amap" ? "高德地图" : "Google Maps";
     }
 
-    function mapUrl(poi) {
+    function mapUrl(poi, provider) {
       const query = mapSearchQuery(poi);
-      if (mapProviderFor(poi) === "amap") {
+      if (mapProviderFor(poi, provider) === "amap") {
         return `https://uri.amap.com/search?keyword=${encodeURIComponent(query)}`;
       }
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
     }
 
-    function appendRecommendedEnglishPois(groups, text, city) {
-      const seen = new Set(groups.map((g) => String(g.title || "").toLowerCase()));
-      const stopWords = new Set(["klook", "google", "google map", "google maps", "booking", "instagram", "ins", "day", "nr", "pdf", "app"]);
-      const recRe = /(?:好评的|热门的|人气的|推荐的)\s*([A-Za-z][A-Za-z0-9'’&.\-\s]{2,26})(?=[，,。.!！?？\n])/g;
-      let m;
-      while ((m = recRe.exec(text))) {
-        const title = m[1].trim();
-        const key = title.toLowerCase();
-        if (!title || stopWords.has(key) || seen.has(key)) continue;
-        if ([...seen].some((ex) => ex.startsWith(key + " ") || ex.endsWith(" " + key))) continue;
-        seen.add(key);
-        groups.push({ title, area: city.trim(), lines: [m[0]] });
+    // Use only pairs evidenced by the same source line. Keep the native
+    // spelling for map searches without changing the travel guide's display name.
+    function parsePois(text, city = "") {
+      const places = parseGuide(text, city);
+      const names = new Map(places.map(p => [p.name, p]));
+      const redundant = new Set();
+      function combine(primary, alternate) {
+        const keep = names.get(primary);
+        const other = names.get(alternate);
+        if (!keep || !other || keep === other || redundant.has(keep)) return;
+        if (!keep.reason) keep.reason = other.reason;
+        if (!keep.clue) keep.clue = other.clue;
+        if (!keep.area) keep.area = other.area;
+        if (/^[A-ZÀ-Þ]/.test(alternate)) keep.localName = alternate;
+        redundant.add(other);
       }
+      for (const line of text.split(/\r?\n/)) {
+        for (const [,cn,local] of line.matchAll(/([\u3400-\u9fff]{2,32})\s*[（(]\s*([A-ZÀ-Þ][a-zA-ZÀ-ÿ. '&’–-]{1,60})\s*[）)]/g)) {
+          combine(cn, local.trim());
+        }
+        // Numbered headings sometimes join two Chinese labels before one translation.
+        const heading = stripLineMarker(line).match(/^([\u3400-\u9fff]{2,25})(?:\s*[&＆]\s*([\u3400-\u9fff]{2,25}))?\s*([A-ZÀ-Þ][A-Za-zÀ-ÿ. '’&-]{2,60})/);
+        if (!heading) continue;
+        const [,first,second,latin] = heading;
+        const native = latin.trim();
+        combine(native, (second || first) + native);
+        if (second && names.has(second + native)) combine(native, first);
+      }
+      return places.filter(p => !redundant.has(p));
     }
 
-    function appendEmojiChecklistPois(groups, text, city) {
-      if (!/(?:\u2714\uFE0F?|✅)/.test(text)) return;
-      const seen = new Set(groups.map((g) => String(g.title || "").toLowerCase()));
-      const add = (raw, detail) => {
-        let title = String(raw || "").trim()
-          .replace(/^[✔️✅📍🚣🍜☀️🇯🇵🚶✴️\s]+/g, "")
-          .replace(/^\d{2,4}\s+(?=[A-Za-z])/, "")
-          .replace(/\s*Onofrio喷泉\s*/i, "Onofrio Fountain")
-          .replace(/\s*Jesuit阶梯\s*/i, "Jesuit Stairs")
-          .replace(/[：:，,。.!！?？]+$/, "")
-          .trim();
-        if (!title || title.length < 2 || title.length > 42) return;
-        if (/^(?:地址|必点|特色|时间|营业|门票|人均|第[一二三四五六七八九十\d]+天)$/.test(title)) return;
-        if (/(?:友情提示|老铺|餐厅和商店|纪念品商店|艺术区散步|转公交折腾|整条温泉街|路线|一日行程|小众艺术区|往返|车程|小时)/.test(title)) return;
-        if (isConversationalText(title)) return;
-        const key = title.toLowerCase();
-        if (seen.has(key)) return;
-        seen.add(key);
-        groups.push({ title, area: city.trim(), lines: [detail] });
-      };
-      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      const checkPrefix = /^(?:\u2714\uFE0F?|✅)\s*/;
-      for (const line of lines) {
-        const slotM = line.match(/^(?:\u2714\uFE0F?|✅)\s*(?:上午|中午|下午|晚上|傍晚)?[（(]([^）)]{2,24})[）)]/);
-        if (slotM) { add(slotM[1], line); continue; }
-        if (checkPrefix.test(line)) {
-          const rest = line.replace(checkPrefix, "");
-          const colonM = rest.match(/^([^：:，,。]{2,36})[：:]/);
-          if (colonM) add(colonM[1], line);
-          else {
-            const leadEng = rest.match(/^([A-Za-z][A-Za-z0-9'’&.\-\s]{1,26}?)(?=[\u3400-\u9fff]|$)/);
-            if (leadEng) add(leadEng[1], line);
-          }
-          continue;
-        }
-        const expM = line.match(/(?:沉浸式体验|顺路逛个)([\u3400-\u9fff]{2,10}(?:峡|城|神社|寺|塔|公园|山|湖|桥|温泉))/);
-        if (expM) add(expM[1], line);
-        const walkM = line.match(/🚶\s*([\u3400-\u9fffA-Za-z0-9\s]{2,20}?)路线/);
-        if (walkM) add(walkM[1], line);
-        const numColonM = line.match(/^(?:[1-9]\uFE0F?\u20E3\s*)?([\u3400-\u9fffA-Za-z][\u3400-\u9fffA-Za-z0-9'’&.\-\s]{1,32})[：:]/);
-        if (numColonM && !/^(?:⚠️|友情提示|Day\s*\d)/i.test(line)) add(numColonM[1], line);
-        const fromM = line.match(/从\s*([A-Z][A-Za-z0-9'’&.\-\s]{2,28}?)\s*(?:进入|出发|进去)/);
-        if (fromM) add(fromM[1], line);
-        const parenM = line.match(/[（(]([^）)]*、[^）)]*)[）)]/);
-        if (parenM) {
-          for (const part of parenM[1].split(/[、,，]/)) {
-            if (/[A-Za-z]/.test(part)) add(part, line);
-          }
-        }
-        const quoteM = line.match(/叫[“"]([^”"]{2,36})[”"]/);
-        if (quoteM) add(quoteM[1], line);
-      }
-    }
-
-    function dedupeBilingualDuplicates(groups, sourceText) {
-      const pairs = [];
-      const re = /([\u3400-\u9fff]{2,18})\s*[（(]\s*([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9'’&.\-\s]{2,42})\s*[）)]/g;
-      let m;
-      while ((m = re.exec(sourceText))) {
-        pairs.push({ zh: m[1].trim(), foreign: m[2].trim().toLowerCase() });
-      }
-      const presentZh = new Set(groups.map((g) => String(g.title || "").trim()));
-      const dropForeign = new Set();
-      for (const p of pairs) {
-        if (presentZh.has(p.zh)) dropForeign.add(p.foreign);
-      }
-      let out = groups.filter((g) => !dropForeign.has(String(g.title || "").trim().toLowerCase()));
-
-      const pureForeign = new Set(
-        out.map((g) => String(g.title || "").trim())
-          .filter((t) => /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9'’&.\-\s]+$/.test(t))
-          .map((t) => t.toLowerCase())
-      );
-      const dropZhFromLine = new Set();
-      for (const line of sourceText.split(/\r?\n/)) {
-        for (const f of pureForeign) {
-          if (line.toLowerCase().includes(f) && /[\u3400-\u9fff]/.test(line)) {
-            const idx = line.toLowerCase().indexOf(f);
-            const prefix = line.slice(0, idx).replace(/^\s*(?:[0-9一二三四五六七八九十]+(?:\uFE0F?\u20E3)?|[#*•·\-]|\d+[.)、．])+\s*/, "");
-            for (const part of prefix.split(/[、/／+＋&＆和，,\s（()）]+/)) {
-              if (/^[\u3400-\u9fff]{2,12}$/.test(part) && !pairs.some((p) => p.zh === part)) {
-                dropZhFromLine.add(part);
-              }
-            }
-          }
-        }
-      }
-      out = out.filter((g) => {
-        const t = String(g.title || "").trim();
-        const tl = t.toLowerCase();
-        if (dropZhFromLine.has(t)) return false;
-        if (/[\u3400-\u9fff]/.test(t)) {
-          for (const f of pureForeign) {
-            if (tl.endsWith(f) && tl.length > f.length) return false;
-          }
-        }
-        return true;
-      });
-      return out;
-    }
-
-    function parsePois(text, city) {
+    function parseGuide(text, city) {
       const lines = text
         .replace(/\[[#＃][^\]]+\]\(https?:\/\/[^\)]+\)/g, "")
         .split(/\r?\n/)
         .map((line) => line.trim());
-      const isEmojiMixedChecklist = /(?:\u2714\uFE0F?|✅)/.test(text) && /🚶/.test(text);
-      const itineraryGroups = isEmojiMixedChecklist ? [] : parseItineraryPois(lines, city);
+      const itineraryGroups = parseItineraryPois(lines, city);
       if (itineraryGroups.length >= 3) return groupsToPois(itineraryGroups, city);
 
       const groups = [];
@@ -3935,8 +1861,6 @@
       appendRecommendationPois(groups, text, city);
       appendDailyListPois(groups, text, city);
       appendRankedPois(groups, text, city);
-      appendRecommendedEnglishPois(groups, text, city);
-      appendEmojiChecklistPois(groups, text, city);
 
       if (!groups.length) {
         const inlineTitle = parseInlinePoi(text);
@@ -3948,7 +1872,17 @@
         }
       }
 
-      if (groups.length < 3) appendTravelMentions(groups, text, city);
+      if (groups.length < 3 || /✔/.test(text)) {
+        appendTravelMentions(groups, text, city);
+      } else {
+        // In dense rankings, scan only explicit mentions in food contexts.
+        for (const line of lines) {
+          if (!/咖啡|手冲|coffee|餐厅|餐馆|面包店|flat\s*white/i.test(line)) continue;
+          for (const [,name] of line.matchAll(/(?:好评的|新开的|店名叫|推荐的)\s*([a-zà-ÿ][a-zà-ÿ'’.-]*(?: +[a-zà-ÿ][a-zà-ÿ'’.-]*){0,4})(?=[，,。！？]|$)/gi)) {
+            groups.push({ title:name, rawLine:line, lines:[line], area:city.trim() });
+          }
+        }
+      }
       if (groups.length < 3) appendPageReferencePois(groups, text, city);
 
       if (!groups.length) {
@@ -3973,8 +1907,7 @@
         }
       }
 
-      const cleanedGroups = dedupeBilingualDuplicates(groups, text).filter((g) => !isConversationalText(g.title));
-      return groupsToPois(cleanedGroups, city);
+      return groupsToPois(groups, city);
     }
 
     function groupsToPois(groups, city) {
@@ -4002,311 +1935,6 @@
             clue: summarizeClue(description)
           };
         });
-    }
-
-    function typeLabel(type) {
-      const labels = {
-        "咖啡": "咖啡",
-        "餐厅": "餐厅",
-        "景点": "景点",
-        "酒店": "酒店",
-        "购物": "购物",
-        "其他": "其他"
-      };
-      return labels[type] || type || "其他";
-    }
-
-    function typeIcon(type) {
-      const icons = {
-        "咖啡": "☕",
-        "餐厅": "🍽️",
-        "景点": "📍",
-        "酒店": "🛏️",
-        "购物": "🛍️",
-        "其他": "✨"
-      };
-      return icons[type] || "✨";
-    }
-
-    function updateResultSummary() {
-      poiCount.textContent = String(pois.length);
-    }
-
-    function fitReasonTextarea(textarea) {
-      textarea.style.height = "0px";
-      textarea.style.height = `${textarea.scrollHeight}px`;
-    }
-
-    function getActivePois() {
-      const checked = pois.filter((p) => p.selected !== false);
-      return checked.length ? checked : pois;
-    }
-
-    function renderFilterBar() {
-      if (!filterBar || !filterChips) return;
-      filterBar.classList.toggle("hidden", pois.length === 0);
-      if (!pois.length) return;
-      const counts = new Map();
-      for (const p of pois) counts.set(p.type || "其他", (counts.get(p.type || "其他") || 0) + 1);
-      if (activeTypeFilter !== "全部" && !counts.has(activeTypeFilter)) activeTypeFilter = "全部";
-      const tabs = ["全部", ...TYPES.filter((t) => counts.has(t))];
-      filterChips.innerHTML = tabs.map((t) => {
-        const c = t === "全部" ? pois.length : counts.get(t);
-        return `<button type="button" class="filter-chip ${t === activeTypeFilter ? "is-active" : ""}" data-filter-type="${t}">${t === "全部" ? "全部" : typeIcon(t) + " " + t} (${c})</button>`;
-      }).join("");
-      filterChips.querySelectorAll("[data-filter-type]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeTypeFilter = btn.dataset.filterType;
-          render();
-        });
-      });
-      const selCount = pois.filter((p) => p.selected !== false).length;
-      if (selectedCountEl) selectedCountEl.textContent = `已选 ${selCount}/${pois.length}`;
-      if (toggleSelectAllBtn) toggleSelectAllBtn.textContent = selCount === pois.length ? "取消全选" : "全选";
-    }
-
-    function render() {
-      poiBody.innerHTML = "";
-      linkDrawer?.classList?.add?.("hidden");
-      if (linkDrawer) linkDrawer.innerHTML = "";
-      pois = pois.map((poi) => ({ clue: "", selected: true, ...poi, area: usablePoiArea(poi) }));
-      updateResultSummary();
-      renderFilterBar();
-      emptyState.classList.toggle("hidden", pois.length > 0);
-      tableWrap.classList.toggle("hidden", pois.length === 0);
-      emptyInitial.classList.toggle("hidden", hasFailedExtraction);
-      emptyNoMatch.classList.toggle("hidden", !hasFailedExtraction);
-
-      const visiblePois = activeTypeFilter === "全部" ? pois : pois.filter((p) => (p.type || "其他") === activeTypeFilter);
-
-      for (const poi of visiblePois) {
-        const card = document.createElement("article");
-        card.className = "place-card" + (poi.selected === false ? " is-unchecked" : "");
-        const area = usablePoiArea(poi);
-        const areaSize = Math.max(4, Math.min(22, Array.from(area).length + 1));
-        card.innerHTML = `
-          <div class="place-check">
-            <input type="checkbox" data-select-poi="${poi.id}" ${poi.selected !== false ? "checked" : ""} aria-label="选择 ${escapeHtml(poi.name)}">
-          </div>
-          <div class="place-main">
-            <div class="place-head">
-              <div class="place-name">
-                <textarea data-field="name" aria-label="地点名称" rows="1">${escapeHtml(poi.name)}</textarea>
-              </div>
-              <div class="place-type">
-                <select data-field="type" aria-label="类型">
-                  ${TYPES.map((type) => `<option value="${type}" ${type === poi.type ? "selected" : ""}>${typeIcon(type)} ${typeLabel(type)}</option>`).join("")}
-                </select>
-              </div>
-            </div>
-            ${poi.area ? `
-              <div class="place-meta">
-                <div class="place-area">
-                  <input data-field="area" value="${escapeHtml(poi.area)}" aria-label="区域或城市">
-                </div>
-              </div>
-            ` : ""}
-            <textarea data-field="reason" aria-label="推荐理由">${escapeHtml(poi.reason)}</textarea>
-          </div>
-          <div class="place-actions">
-            <a class="btn map-link" href="${mapUrl(poi)}" target="_blank" rel="noopener"><span>${mapProviderLabel(poi)}</span><span aria-hidden="true">↗</span></a>
-            <button class="btn light place-copy" type="button" title="复制" aria-label="复制">⧉</button>
-            <button class="btn danger place-delete" type="button" title="删除" aria-label="删除">✕</button>
-          </div>
-        `;
-
-        card.querySelectorAll("[data-field]").forEach((field) => {
-          field.addEventListener("input", () => {
-            poi[field.dataset.field] = field.value;
-            if (field.dataset.field === "reason" || field.dataset.field === "name") fitReasonTextarea(field);
-            card.querySelector(".map-link").href = mapUrl(poi);
-            updateResultSummary();
-            if (field.dataset.field === "type") renderFilterBar();
-            persist();
-          });
-        });
-
-        card.querySelector("[data-select-poi]")?.addEventListener("change", (ev) => {
-          poi.selected = ev.target.checked;
-          card.classList.toggle("is-unchecked", !poi.selected);
-          openBatchOffset = 0;
-          renderFilterBar();
-          persist();
-        });
-
-        card.querySelector(".place-copy").addEventListener("click", async () => {
-          await copyText(`${poi.name}\n${mapUrl(poi)}`, "已复制该地点链接");
-        });
-
-        card.querySelector(".place-delete").addEventListener("click", () => {
-          pois = pois.filter((item) => item.id !== poi.id);
-          render();
-          persist();
-        });
-
-        poiBody.appendChild(card);
-        fitReasonTextarea(card.querySelector('[data-field="name"]'));
-        fitReasonTextarea(card.querySelector('[data-field="reason"]'));
-      }
-    }
-
-    function escapeHtml(value) {
-      return String(value || "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    function openAllLinks() {
-      const valid = getActivePois().filter((poi) => poi.name.trim());
-      if (!valid.length) {
-        saveStatus.textContent = "暂无可打开链接";
-        return;
-      }
-      const batchSize = 5;
-      if (openBatchOffset >= valid.length) openBatchOffset = 0;
-      const slice = valid.slice(openBatchOffset, openBatchOffset + batchSize);
-      const startNum = openBatchOffset + 1;
-      const endNum = openBatchOffset + slice.length;
-      openBatchOffset = endNum >= valid.length ? 0 : endNum;
-      slice.forEach((poi) => window.open(mapUrl(poi), "_blank", "noopener"));
-      if (valid.length > batchSize) {
-        const remain = openBatchOffset === 0 ? 0 : valid.length - openBatchOffset;
-        saveStatus.textContent = remain
-          ? `已打开第 ${startNum}–${endNum} 个地点，再点一次继续打开剩余 ${remain} 个`
-          : `已打开最后一组（第 ${startNum}–${endNum} 个）`;
-      } else {
-        saveStatus.textContent = `已打开 ${slice.length} 个地图链接`;
-      }
-    }
-
-    function escapeXml(str) {
-      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    function downloadKml() {
-      const valid = getActivePois().filter((poi) => poi.name.trim());
-      if (!valid.length) {
-        saveStatus.textContent = "没有可导出的地点";
-        return;
-      }
-      const docName = cityInput.value.trim() ? `Guide to Maps - ${cityInput.value.trim()}` : "Guide to Maps 地点清单";
-      const placemarks = valid.map((poi) => {
-        const addr = [poi.name, poi.area].filter(Boolean).join(", ");
-        const desc = [`分类：${poi.type || "其他"}`, poi.reason, `Map: ${mapUrl(poi)}`].filter(Boolean).join("\n");
-        return `    <Placemark>\n      <name>${escapeXml(poi.name)}</name>\n      <address>${escapeXml(addr)}</address>\n      <description>${escapeXml(desc)}</description>\n    </Placemark>`;
-      }).join("\n");
-      const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>${escapeXml(docName)}</name>\n${placemarks}\n  </Document>\n</kml>\n`;
-      const blob = new Blob([kml], { type: "application/vnd.google-earth.kml+xml;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `guide-to-maps-${new Date().toISOString().slice(0, 10)}.kml`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      saveStatus.textContent = `已导出 ${valid.length} 个地点的 KML（可直接导入 Google My Maps）`;
-    }
-
-    async function copyJournalJson() {
-      const valid = getActivePois().filter((poi) => poi.name.trim());
-      if (!valid.length) {
-        saveStatus.textContent = "没有可复制的地点";
-        return;
-      }
-      const slug = (s, idx) => "poi-" + (String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || String(idx + 1));
-      const payload = valid.map((poi, idx) => ({
-        id: slug(poi.name, idx),
-        name: poi.name.trim(),
-        cityId: cityInput.value.trim().toLowerCase() || "city-id",
-        type: poi.type || "地点",
-        date: null,
-        status: "planned",
-        notes: poi.reason ? [poi.reason.trim()] : [],
-        mapsUrl: mapUrl(poi)
-      }));
-      await copyText(JSON.stringify(payload, null, 2), `已复制 ${valid.length} 个手账 POI JSON`);
-    }
-
-    function openWalkingRoute() {
-      const valid = getActivePois().filter((poi) => poi.name.trim());
-      if (valid.length < 2) {
-        saveStatus.textContent = "请至少勾选 2 个地点来生成步行路线";
-        return;
-      }
-      const routePois = valid.slice(0, 8);
-      const segments = routePois.map((p) => encodeURIComponent([p.name, p.area].filter(Boolean).join(" ")));
-      const url = `https://www.google.com/maps/dir/${segments.join("/")}/data=!4m2!4m1!3e2`;
-      window.open(url, "_blank", "noopener");
-      saveStatus.textContent = valid.length > 8
-        ? "已用前 8 个勾选地点生成 Google Maps 步行路线"
-        : `已用 ${routePois.length} 个地点生成 Google Maps 步行路线`;
-    }
-
-    async function recognizeMultipleScreenshots(files, language = "auto") {
-      const list = Array.from(files || []).filter((f) => f && f.type && f.type.startsWith("image/"));
-      if (!list.length || ocrBusy) return;
-      if (list.length === 1) {
-        await recognizeScreenshot(list[0], language);
-        return;
-      }
-      const chunks = [];
-      for (let i = 0; i < list.length; i += 1) {
-        saveStatus.textContent = `正在识别第 ${i + 1}/${list.length} 张截图…`;
-        await recognizeScreenshot(list[i], language);
-        if (sourceText.value.trim()) chunks.push(sourceText.value.trim());
-      }
-      if (chunks.length) {
-        sourceText.value = chunks.join("\n\n");
-        const extracted = extractPlaces(true);
-        saveStatus.textContent = `已连续识别 ${list.length} 张截图，共提取 ${extracted.length} 个地点`;
-      }
-    }
-
-    function renderLinkDrawer(validPois) {
-      const linksHtml = validPois.map((poi, index) => {
-        const url = mapUrl(poi);
-        return `
-          <a class="bulk-map-link" href="${url}" target="_blank" rel="noopener">
-            <span>${index + 1}</span>
-            <span>
-              <strong>${escapeHtml(poi.name)}</strong>
-              <small>${escapeHtml(String(poi.area || "").replace(/\s*\/\s*/g, " ") || mapProviderLabel(poi))}</small>
-            </span>
-          </a>
-        `;
-      }).join("");
-
-      if (!linkDrawer) {
-        copyAllLinks();
-        return;
-      }
-
-      linkDrawer.innerHTML = `
-        <div class="link-drawer-head">
-          <span>已生成 ${validPois.length} 个地图链接，逐个点击打开</span>
-          <button class="link-drawer-close" type="button">收起</button>
-        </div>
-        ${linksHtml}
-      `;
-      linkDrawer.classList.remove("hidden");
-      linkDrawer.querySelector(".link-drawer-close").addEventListener("click", () => {
-        linkDrawer.classList.add("hidden");
-        linkDrawer.innerHTML = "";
-      });
-      linkDrawer.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function persist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        text: sourceText.value,
-        city: cityInput.value,
-        mapProvider,
-        pois
-      }));
-      saveStatus.textContent = `已保存 ${new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`;
     }
 
     function repairOcrPoiName(name) {
@@ -4351,21 +1979,462 @@
       return { ...poi, name, area };
     }
 
-    function extractPlaces(fromOcr = false) {
+    return { TYPES, uid, parsePois, mapUrl, mapProviderLabel, mapSearchQuery, usablePoiArea, normalizeOcrPoi, splitOcrRoutePoi, isLikelyOcrPoi };
+})();
+if (typeof module !== "undefined") module.exports = GuideExtractor;
+
+</script>
+  <script>
+const { TYPES, uid, parsePois, mapSearchQuery, usablePoiArea, normalizeOcrPoi, splitOcrRoutePoi, isLikelyOcrPoi } = GuideExtractor;
+const mapUrl = poi => GuideExtractor.mapUrl(poi, mapProvider);
+const mapProviderLabel = poi => GuideExtractor.mapProviderLabel(poi, mapProvider);
+    const STORAGE_KEY = "guide-phase1-local-preview";
+    const SAMPLE_TEXT = `🤍Partisan Café Artisanal
+玛黑区的时髦人有一半都在这家咖啡店，时尚浓度超高。
+
+🤍Cafe Verlet
+1880年营业至今的百年咖啡馆，坐落在著名的Rue Saint-Honoré街，是巴黎最古老的自烘焙咖啡店之一。
+
+🤍Motors Coffee
+这家咖啡店的受众会比较年轻化，位置在Châtelet - Les Halles附近，是一间将机车元素、街头潮流完美融合的时尚咖啡馆。`;
+
+    const sourceText = document.querySelector("#sourceText");
+    const cityInput = document.querySelector("#cityInput");
+    const mapProviderInput = document.querySelector("#mapProvider");
+    const saveStatus = document.querySelector("#saveStatus");
+    const imageOcrBtn = document.querySelector("#imageOcrBtn");
+    const imageOcrInput = document.querySelector("#imageOcrInput");
+    const ocrRetry = document.querySelector("#ocrRetry");
+    const poiBody = document.querySelector("#poiBody");
+    const poiCount = document.querySelector("#poiCount");
+    const emptyState = document.querySelector("#emptyState");
+    const emptyInitial = document.querySelector("#emptyInitial");
+    const emptyNoMatch = document.querySelector("#emptyNoMatch");
+    const tableWrap = document.querySelector("#tableWrap");
+    const linkDrawer = document.querySelector("#linkDrawer");
+
+    let pois = [];
+    let hasFailedExtraction = false;
+    let ocrScriptPromise = null;
+    let ocrBusy = false;
+    let lastOcrFiles = null;
+    let mapProvider = "auto";
+
+    const searchBox = document.querySelector("#searchBox");
+    const category = document.querySelector("#category");
+    const appendMode = document.querySelector("#appendMode");
+    const notice = document.querySelector("#notice");
+    const undo = document.querySelector("#undo");
+    TYPES.forEach(type => category.add(new Option(typeLabel(type), type)));
+    let timer;
+    function feedback(message, previous) {
+      clearTimeout(timer);
+      notice.firstElementChild.textContent = message;
+      notice.hidden = false;
+      undo.hidden = !previous;
+      undo.onclick = () => {
+        if (ocrBusy) byId("cancelOcr").click();
+        selected.clear();
+        previous.selection.forEach(id => selected.add(id));
+        pois = previous.pois;
+        sourceText.value = previous.text;
+        cityInput.value = previous.city;
+        hasFailedExtraction = false;
+        resetFilter();
+        render();
+        persist();
+        feedback("已撤销");
+      };
+      timer = setTimeout(() => notice.hidden = true, previous ? 10000 : 3500);
+    }
+    function snapshot() {
+      return { selection:[...selected], pois:structuredClone(pois), text:sourceText.value, city:cityInput.value };
+    }
+    function resetFilter() {
+      searchBox.value = category.value = "";
+    }
+    function normalized(value) {
+      return value.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
+    }
+    function matches(poi) {
+      return (!category.value || poi.type === category.value) &&
+        normalized([poi.name,poi.localName,poi.area,poi.reason].join(" ")).includes(normalized(searchBox.value));
+    }
+    // Preserve click order across filters. Hidden selections are counted explicitly.
+    const selected = new Set();
+    const byId = id => document.getElementById(id);
+    const chooseAll = byId("chooseAll");
+    const routeDialog = byId("routeDialog");
+    let route = [];
+    function selectedPlaces() {
+      if (!selected.size) return pois.filter(p => matches(p) && p.name.trim());
+      const lookup = new Map(pois.map(p => [p.id, p]));
+      return Array.from(selected, id => lookup.get(id)).filter(p => p?.name.trim());
+    }
+    function updateSelection() {
+      const valid = new Set(pois.filter(p => p.name.trim()).map(p => p.id));
+      for (const id of selected) if (!valid.has(id)) selected.delete(id);
+      const visible = pois.filter(p => valid.has(p.id) && matches(p));
+      const count = selected.size;
+      const here = visible.filter(p => selected.has(p.id)).length;
+      const hidden = count - here;
+      const filtering = !!(category.value || searchBox.value.trim());
+      chooseAll.checked = here > 0 && here === visible.length;
+      chooseAll.indeterminate = here > 0 && here < visible.length;
+      chooseAll.disabled = !visible.length;
+      byId("chooseLabel").hidden = !pois.length;
+      byId("batch").hidden = !count;
+      byId("scope").textContent = '已选 ' + count + (hidden ? '（含隐藏 ' + hidden + '）' : '');
+      byId("walk").disabled = count < 2 || count > 5;
+      byId("walk").textContent = byId("walk").disabled ? "步行路线（选 2–5 个）" : "步行路线 ↗";
+      const scope = count ? "选中" : filtering ? "结果" : "全部";
+      byId("copyLinksBtn").lastElementChild.textContent = "复制" + scope;
+      byId("openAllBtn").lastElementChild.textContent = "打开" + scope;
+      byId("csvBtn").lastElementChild.textContent = count ? "导出选中 CSV" : "导出 CSV";
+      for (const id of ["csvBtn","copyLinksBtn","openAllBtn"]) {
+        byId(id).disabled = !(count || visible.length);
+        byId(id).hidden = !pois.length;
+      }
+      Array.from(poiBody.children).forEach((card,i) => {
+        const box = card.querySelector(".pick");
+        box.checked = selected.has(pois[i].id);
+        box.disabled = !valid.has(pois[i].id);
+        box.setAttribute("aria-label", "选择 " + pois[i].name);
+      });
+      linkDrawer.classList.add("hidden");
+    }
+    chooseAll.onchange = () => {
+      for (const p of pois) if (matches(p) && p.name.trim()) {
+        if (chooseAll.checked) selected.add(p.id);
+        else selected.delete(p.id);
+      }
+      updateSelection();
+    };
+    byId("deselect").onclick = () => { selected.clear(); updateSelection(); };
+    byId("deletePicked").onclick = () => {
+      const items = selectedPlaces();
+      const hidden = items.filter(p => !matches(p)).length;
+      if (!items.length || !confirm("删除选中的 " + items.length + " 个地点" +
+          (hidden ? "（含当前筛选外的 " + hidden + " 个）" : "") + "？")) return;
+      const previous = snapshot();
+      pois = pois.filter(p => !selected.has(p.id));
+      selected.clear();
+      render();
+      persist();
+      feedback("已删除 " + items.length + " 个地点",previous);
+    };
+    function moveStop(from,to) {
+      if (from < 0 || from >= route.length || to < 0 || to >= route.length) return;
+      route.splice(to,0,route.splice(from,1)[0]);
+      drawRoute();
+    }
+    function drawRoute() {
+      const list = byId("stops");
+      list.replaceChildren();
+      let dragging = -1;
+      route.forEach((p,i) => {
+        const row = document.createElement("li");
+        row.draggable = true;
+        row.ondragstart = e => { dragging = i; e.dataTransfer.setData("text/plain",p.name); };
+        row.ondragover = e => e.preventDefault();
+        row.ondrop = e => { e.preventDefault(); moveStop(dragging,i); };
+        row.ondragend = () => dragging = -1;
+        const name = document.createElement("span");
+        name.textContent = (i === 0 ? "起点" : i === route.length-1 ? "终点" : "途经") + "　" + p.name;
+        row.append(name);
+        for (const delta of [-1,1]) {
+          const btn = document.createElement("button");
+          btn.textContent = delta < 0 ? "↑" : "↓";
+          btn.setAttribute("aria-label", (delta < 0 ? "上移 " : "下移 ") + p.name);
+          btn.disabled = !route[i + delta];
+          btn.onclick = () => moveStop(i,i + delta);
+          row.append(btn);
+        }
+        list.append(row);
+      });
+      const stops = route.map(mapSearchQuery);
+      const url = new URL("https://www.google.com/maps/dir/");
+      url.searchParams.set("api","1");
+      url.searchParams.set("origin",stops.shift());
+      url.searchParams.set("destination",stops.pop());
+      url.searchParams.set("travelmode","walking");
+      if (stops.length) url.searchParams.set("waypoints",stops.join("|"));
+      const go = byId("goWalk");
+      if (url.href.length > 2048) {
+        go.removeAttribute("href");
+        go.textContent = "路线链接过长，请缩短地点名称或减少途经点";
+      } else {
+        go.href = url.href;
+        go.textContent = "在 Google Maps 打开 ↗";
+      }
+    }
+    byId("walk").onclick = () => {
+      route = selectedPlaces();
+      if (route.length < 2 || route.length > 5) return;
+      drawRoute();
+      routeDialog.showModal();
+    };
+    byId("closeRoute").onclick = () => routeDialog.close();
+    function applyFilter() {
+      linkDrawer.classList.add("hidden");
+      const filtering = !!(category.value || searchBox.value.trim());
+      let count = 0;
+      Array.from(poiBody.children).forEach((card, index) => {
+        card.hidden = !matches(pois[index]);
+        if (!card.hidden) {
+          count++;
+          card.querySelectorAll("textarea").forEach(fitReasonTextarea);
+        }
+      });
+      poiCount.textContent = filtering ? count + " / " + pois.length : String(pois.length);
+      document.querySelector("#filters").hidden = !pois.length;
+      document.querySelector("#noResults").hidden = !pois.length || !!count;
+      document.querySelector("#resetFilter").hidden = !filtering;
+      document.querySelector("#mode").hidden = !pois.length;
+      updateSelection();
+    }
+    searchBox.oninput = category.onchange = applyFilter;
+    document.querySelector("#resetFilter").onclick = () => { resetFilter(); applyFilter(); };
+    function showResults() {
+      if (innerWidth <= 980) document.querySelector(".result-panel").scrollIntoView({block:"start"});
+    }
+    function typeLabel(type) {
+      const labels = {
+        "咖啡": "咖啡",
+        "餐厅": "餐厅",
+        "景点": "景点",
+        "酒店": "酒店",
+        "购物": "购物",
+        "其他": "其他"
+      };
+      return labels[type] || type || "其他";
+    }
+
+    function updateResultSummary() {
+      poiCount.textContent = String(pois.length);
+    }
+
+    new MutationObserver(() => {
+      saveStatus.classList.toggle("live", !/^(已保存|已恢复|清单保存在)/.test(saveStatus.textContent));
+    }).observe(saveStatus, {childList:true});
+    window.addEventListener("resize", () => {
+      poiBody.querySelectorAll("article:not([hidden]) textarea").forEach(fitReasonTextarea);
+    });
+    function fitReasonTextarea(textarea) {
+      textarea.style.height = "0px";
+      textarea.style.height = `${textarea.scrollHeight}px`;
+    }
+
+    function render() {
+      poiBody.innerHTML = "";
+      linkDrawer?.classList?.add?.("hidden");
+      if (linkDrawer) linkDrawer.innerHTML = "";
+      pois = pois.map((poi) => ({ clue: "", ...poi, area: usablePoiArea(poi) }));
+      updateResultSummary();
+      emptyState.classList.toggle("hidden", pois.length > 0);
+      tableWrap.classList.toggle("hidden", pois.length === 0);
+      emptyInitial.classList.toggle("hidden", hasFailedExtraction);
+      emptyNoMatch.classList.toggle("hidden", !hasFailedExtraction);
+
+      for (const poi of pois) {
+        const card = document.createElement("article");
+        card.className = "place-card";
+        card.innerHTML = `
+          <label class="place-icon"><input type="checkbox" class="pick"></label>
+          <div class="place-main">
+            <div class="place-head">
+              <div class="place-name">
+                <textarea data-field="name" aria-label="地点名称" rows="1">${escapeHtml(poi.name)}</textarea>
+              </div>
+              <div class="place-type">
+                <select data-field="type" aria-label="类型">
+                  ${TYPES.map((type) => `<option value="${type}" ${type === poi.type ? "selected" : ""}>${typeLabel(type)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+              <div class="place-meta">
+                <div class="place-area">
+                  <input placeholder="添加城市或区域" data-field="area" value="${escapeHtml(poi.area)}" aria-label="区域或城市">
+                </div>
+              </div>
+            <textarea placeholder="添加推荐理由" data-field="reason" aria-label="推荐理由">${escapeHtml(poi.reason)}</textarea>
+          </div>
+          <div class="place-actions">
+            <a class="btn map-link" href="${mapUrl(poi)}" target="_blank" rel="noopener"><span>${mapProviderLabel(poi)}</span><span aria-hidden="true">↗</span></a>
+            <button class="btn light place-copy" type="button" title="复制" aria-label="复制">⧉</button>
+            <button class="btn danger place-delete" type="button" title="删除" aria-label="删除">✕</button>
+          </div>
+        `;
+
+        if (poi.localName) {
+          const local = document.createElement("small");
+          local.className = "local-name";
+          local.textContent = poi.localName;
+          card.querySelector(".place-meta").prepend(local);
+        }
+        const pick = card.querySelector(".pick");
+        pick.onchange = event => {
+          event.stopPropagation();
+          if (pick.checked) selected.add(poi.id);
+          else selected.delete(poi.id);
+          updateSelection();
+        };
+        card.querySelectorAll("[data-field]").forEach((field) => {
+          field.addEventListener("input", () => {
+            poi[field.dataset.field] = field.value;
+            if (field.dataset.field === "name") {
+              delete poi.localName;
+              card.querySelector(".local-name")?.remove();
+              updateSelection();
+            }
+            if (field.dataset.field === "reason" || field.dataset.field === "name") fitReasonTextarea(field);
+            card.querySelector(".map-link").href = mapUrl(poi);
+            card.querySelector(".map-link span").textContent = mapProviderLabel(poi);
+            linkDrawer.classList.add("hidden");
+            notice.hidden = true;
+            persist();
+          });
+        });
+
+        card.querySelector(".place-copy").addEventListener("click", async () => {
+          await copyText(`${poi.name}\n${mapUrl(poi)}`, "已复制该地点链接");
+        });
+
+        card.querySelector(".place-delete").addEventListener("click", () => {
+          const previous = snapshot();
+          pois = pois.filter((item) => item.id !== poi.id);
+          feedback("已移除地点",previous);
+          render();
+          persist();
+        });
+
+        poiBody.appendChild(card);
+        card.onchange = applyFilter;
+      }
+      applyFilter();
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function openAllLinks() {
+      const validPois = selectedPlaces();
+      if (validPois.length > 5) { renderLinkDrawer(validPois); feedback("地点较多，请在清单中逐个打开"); return; }
+      if (!validPois.length) {
+        saveStatus.textContent = "暂无可打开链接";
+        return;
+      }
+
+      let openedCount = 0;
+      for (const poi of validPois) {
+        const opened = window.open(mapUrl(poi), "_blank");
+        if (opened) { opened.opener = null; openedCount += 1; }
+      }
+
+      if (openedCount === validPois.length) {
+        saveStatus.textContent = `已打开 ${openedCount} 个地图标签`;
+        return;
+      }
+
+      saveStatus.textContent = openedCount
+        ? `已打开 ${openedCount} 个，其余可能被浏览器拦截`
+        : "浏览器拦截了新标签，已生成链接清单";
+      renderLinkDrawer(validPois);
+    }
+
+    function renderLinkDrawer(validPois) {
+      const linksHtml = validPois.map((poi, index) => {
+        const url = mapUrl(poi);
+        return `
+          <a class="bulk-map-link" href="${url}" target="_blank" rel="noopener">
+            <span>${index + 1}</span>
+            <span>
+              <strong>${escapeHtml(poi.name)}</strong>
+              <small>${escapeHtml(String(poi.area || "").replace(/\s*\/\s*/g, " ") || mapProviderLabel(poi))}</small>
+            </span>
+          </a>
+        `;
+      }).join("");
+
+      if (!linkDrawer) {
+        copyAllLinks();
+        return;
+      }
+
+      linkDrawer.innerHTML = `
+        <div class="link-drawer-head">
+          <span>已生成 ${validPois.length} 个地图链接，逐个点击打开</span>
+          <button class="link-drawer-close" type="button">收起</button>
+        </div>
+        ${linksHtml}
+      `;
+      linkDrawer.classList.remove("hidden");
+      linkDrawer.querySelector(".link-drawer-close").addEventListener("click", () => {
+        linkDrawer.classList.add("hidden");
+        linkDrawer.innerHTML = "";
+      });
+      linkDrawer.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        text: sourceText.value,
+        city: cityInput.value,
+        mapProvider,
+        pois
+        }));
+      } catch {
+        saveStatus.textContent = "无法保存到浏览器，请导出 CSV 备份";
+        return;
+      }
+      saveStatus.textContent = `已保存 ${new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`;
+    }
+
+    function extractPlaces(fromOcr = false, previous = snapshot(), demo = false, pages = [sourceText.value]) {
       const hasSource = Boolean(sourceText.value.trim());
-      let extracted = hasSource ? parsePois(sourceText.value, cityInput.value) : [];
-      if (fromOcr) {
+      if (ocrBusy && !fromOcr) byId("cancelOcr").click();
+      if (hasSource && !demo && !appendMode.checked && pois.length &&
+          !confirm("替换已有的 " + pois.length + " 个地点？")) {
+        sourceText.value = previous.text;
+        return null;
+      }
+      let extracted = hasSource ? pages.flatMap(page => parsePois(page, cityInput.value)) : [];
+      if (fromOcr === true) {
         extracted = extracted
           .map(normalizeOcrPoi)
           .flatMap(splitOcrRoutePoi)
-          .filter(isLikelyOcrPoi)
-          .filter((poi, index, list) => list.findIndex((item) => item.name === poi.name) === index);
+          .filter(isLikelyOcrPoi);
       }
-      pois = extracted.length ? extracted : pois;
+      if (extracted.length) {
+        const append = !demo && appendMode.checked && pois.length;
+        const keys = poi => [poi.name, poi.localName].filter(Boolean).map(name =>
+          JSON.stringify([normalized(name), normalized(usablePoiArea(poi))]));
+        const seen = new Set(append ? pois.flatMap(keys) : []);
+        const fresh = extracted.filter(poi => {
+          const variants = keys(poi);
+          if (variants.some(key => seen.has(key))) return false;
+          variants.forEach(key => seen.add(key));
+          return true;
+        });
+        pois = append ? pois.concat(fresh) : fresh;
+        if (!append) selected.clear();
+        resetFilter();
+        const skipped = extracted.length - fresh.length;
+        feedback((append ? "新增 " : "提取 ") + fresh.length + " 个地点" + (skipped ? "，跳过 " + skipped + " 个重复地点" : ""), previous);
+      } else {
+        feedback(!hasSource ? "请先粘贴攻略" : pois.length ? "没有识别到新地点，已保留原清单" : "没有识别到地点，试试每行一个店名");
+      }
       hasFailedExtraction = hasSource && !extracted.length && !pois.length;
       render();
       persist();
-      saveStatus.textContent = extracted.length ? `已提取 ${extracted.length} 个地点` : "";
+      if (extracted.length) showResults();
       return extracted;
     }
 
@@ -4421,21 +2490,17 @@
           element.onerror = reject;
           element.src = imageUrl;
         });
-        // Phone screenshots usually reserve the first section for the status bar and post header.
-        const cropTop = image.naturalHeight / image.naturalWidth > 1.45
-          ? Math.round(image.naturalHeight * 0.16)
-          : 0;
         const sourceWidth = image.naturalWidth;
-        const sourceHeight = image.naturalHeight - cropTop;
+        const sourceHeight = image.naturalHeight;
         const sourcePixels = sourceWidth * sourceHeight;
-        const scale = Math.min(1.45, Math.max(1, Math.sqrt(6000000 / sourcePixels)));
+        const scale = Math.min(1.45, Math.sqrt(6000000 / sourcePixels), 8192 / Math.max(sourceWidth, sourceHeight));
         const width = Math.round(sourceWidth * scale);
         const height = Math.round(sourceHeight * scale);
         const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
         const context = canvas.getContext("2d", { willReadFrequently: true });
-        context.drawImage(image, 0, cropTop, sourceWidth, sourceHeight, 0, 0, width, height);
+        context.drawImage(image, 0, 0, sourceWidth, sourceHeight, 0, 0, width, height);
 
         const pixels = context.getImageData(0, 0, width, height);
         for (let index = 0; index < pixels.data.length; index += 4) {
@@ -4455,71 +2520,104 @@
       }
     }
 
-    async function recognizeScreenshot(file, language = "auto") {
-      if (!file || ocrBusy) return;
-      lastOcrFile = file;
-      ocrBusy = true;
-      imageOcrBtn.disabled = true;
-      imageOcrBtn.innerHTML = "<span>正在识别截图…</span><small>请稍候</small>";
-      saveStatus.textContent = "正在准备本地识别…";
-
-      let worker;
+    let currentBatch = null;
+    byId("cancelOcr").onclick = () => {
+      currentBatch = null;
+      byId("ocrProgress").hidden = true;
+      imageOcrBtn.disabled = ocrBusy = false;
+      saveStatus.textContent = "已取消识别";
+    };
+    async function recognizeScreenshots(files, language = "auto") {
+      if (!files.length) return;
+      if (ocrBusy) { feedback("正在识别上一批截图，请稍后再粘贴"); return; }
+      const batch = currentBatch = {};
+      const priorText = sourceText.value;
+      const priorCity = cityInput.value;
+      const progress = byId("ocrText");
+      const pages = [], failures = [];
+      lastOcrFiles = files;
+      ocrBusy = imageOcrBtn.disabled = true;
+      byId("ocrProgress").hidden = false;
+      ocrRetry.classList.add("hidden");
+      let worker, activeLanguage, index = 0;
+      const report = msg => {
+        if (batch === currentBatch) progress.textContent = "截图 " + (index+1) + "/" + files.length + " · " + msg;
+      };
       try {
-        const Tesseract = await loadOcrEngine();
-        saveStatus.textContent = "正在优化截图…";
-        const imageForOcr = await prepareScreenshotForOcr(file);
-        let activeLanguage = language === "auto" ? "chi_sim+eng" : language;
-        worker = await Tesseract.createWorker(activeLanguage, 1, {
-          logger: (message) => {
-            if (message.status === "recognizing text" && Number.isFinite(message.progress)) {
-              saveStatus.textContent = `正在识别截图 ${Math.round(message.progress * 100)}%`;
-            } else if (message.status) {
-              saveStatus.textContent = "正在准备识别语言…";
+        report("加载识别组件…");
+        const engine = await loadOcrEngine();
+        async function useLanguage(lang) {
+          if (!worker) {
+            worker = await engine.createWorker(lang,1,{logger: m => {
+              if (m.status === "recognizing text") report(Math.round(m.progress * 100) + "%");
+            }});
+          } else if (activeLanguage !== lang) await worker.reinitialize(lang,1);
+          activeLanguage = lang;
+          await worker.setParameters({tessedit_pageseg_mode:engine.PSM?.SINGLE_BLOCK || 6});
+        }
+        for (; index < files.length; index++) {
+          if (currentBatch !== batch) return;
+          try {
+            report("准备识别…");
+            const image = await prepareScreenshotForOcr(files[index]);
+            if (currentBatch !== batch) return;
+            await useLanguage(language === "auto" ? "chi_sim+eng" : language);
+            if (currentBatch !== batch) return;
+            let {data} = await worker.recognize(image);
+            const inferred = inferOcrLanguage(data?.text);
+            if (language === "auto" && inferred !== activeLanguage) {
+              await useLanguage(inferred);
+              ({data} = await worker.recognize(image));
             }
-          }
-        });
-        await worker.setParameters({
-          tessedit_pageseg_mode: Tesseract.PSM?.SINGLE_BLOCK || 6
-        });
-        let { data } = await worker.recognize(imageForOcr);
-        if (language === "auto") {
-          const inferredLanguage = inferOcrLanguage(data?.text);
-          if (inferredLanguage !== activeLanguage) {
-            saveStatus.textContent = "检测到其他语言，正在调整识别…";
-            await worker.reinitialize(inferredLanguage, 1);
-            await worker.setParameters({
-              tessedit_pageseg_mode: Tesseract.PSM?.SINGLE_BLOCK || 6
-            });
-            activeLanguage = inferredLanguage;
-            ({ data } = await worker.recognize(imageForOcr));
+            const text = cleanOcrText(data?.text);
+            if (text) pages.push(text);
+            else failures.push(index+1);
+          } catch (error) {
+            failures.push(index+1);
+            console.warn("截图识别失败",index+1,error);
+            if (worker) await worker.terminate().catch(() => {});
+            worker = null;
           }
         }
-        const recognizedText = cleanOcrText(data?.text);
-        if (!recognizedText) {
-          saveStatus.textContent = "没有读到文字，试试更清晰的截图";
-          return;
+        if (currentBatch !== batch) return;
+        if (sourceText.value !== priorText || cityInput.value !== priorCity) {
+          feedback("内容已更改，未覆盖当前攻略"); return;
         }
-
-        sourceText.value = recognizedText;
-        const extracted = extractPlaces(true);
-        saveStatus.textContent = extracted.length
-          ? `已识别文字并提取 ${extracted.length} 个地点`
-          : "文字已识别，请检查后再提取地点";
-        ocrRetry.classList.remove("hidden");
+        if (!pages.length) { feedback("未读到文字，请检查图片或切换语言重试"); return; }
+        const previous = snapshot();
+        sourceText.value = pages.join("\n\n");
+        if (!extractPlaces(true, previous, false, pages)) return;
+        saveStatus.textContent = "已识别 " + pages.length + " 张截图";
+        if (failures.length) {
+          const warning = "第 " + failures.join("、") + " 张未识别";
+          saveStatus.textContent += "，" + warning;
+          notice.firstElementChild.textContent += " · " + warning;
+        }
       } catch (error) {
-        console.error(error);
-        saveStatus.textContent = "截图识别失败，请检查网络或换一张更清晰的截图";
+        if (currentBatch === batch) {
+          ocrScriptPromise = null;
+          feedback("无法完成识别，请检查网络后重试");
+        }
       } finally {
-        if (worker) await worker.terminate();
-        ocrBusy = false;
-        imageOcrBtn.disabled = false;
-        imageOcrBtn.innerHTML = "<span>上传截图识别</span><small>自动识别语言</small>";
-        imageOcrInput.value = "";
+        if (currentBatch === batch) {
+          currentBatch = null;
+          imageOcrBtn.disabled = ocrBusy = false;
+          byId("ocrProgress").hidden = true;
+          ocrRetry.classList.remove("hidden");
+        }
+        if (worker) await worker.terminate().catch(() => {});
       }
     }
-
+    document.addEventListener("paste", event => {
+      const images = Array.from(event.clipboardData?.files || []).filter(file => file.type.startsWith("image/"));
+      if (!images.length) return;
+      event.preventDefault();
+      recognizeScreenshots(images);
+    });
     function loadSaved() {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      let saved;
+      try { saved = localStorage.getItem(STORAGE_KEY); }
+      catch { saveStatus.textContent = "浏览器存储不可用"; return; }
       if (!saved) return;
       try {
         const data = JSON.parse(saved);
@@ -4531,12 +2629,14 @@
         render();
         saveStatus.textContent = "已恢复上次内容";
       } catch {
-        localStorage.removeItem(STORAGE_KEY);
+        saveStatus.textContent = "上次保存的内容无法读取";
       }
     }
 
     function addBlankPoi() {
       const city = cityInput.value.trim();
+      notice.hidden = true;
+      resetFilter();
       pois.push({
         id: uid(),
         name: "",
@@ -4547,11 +2647,13 @@
       });
       render();
       persist();
+      poiBody.lastElementChild.querySelector('[data-field="name"]').focus();
     }
 
     function downloadCsv() {
       const headers = ["POI 名称", "城市/区域", "类型", "推荐理由", "原文线索", "地图链接"];
-      const rows = pois.map((poi) => [poi.name, poi.area, poi.type, poi.reason, poi.clue, mapUrl(poi)]);
+      if (!selectedPlaces().length) return;
+      const rows = selectedPlaces().map((poi) => [poi.name, poi.area, poi.type, poi.reason, poi.clue, mapUrl(poi)]);
       const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
       const blob = new Blob([`\ufeff${csv}`], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -4569,7 +2671,7 @@
     }
 
     async function copyAllLinks() {
-      const validPois = pois.filter((poi) => poi.name.trim());
+      const validPois = selectedPlaces();
       const text = validPois
         .map((poi, index) => `${index + 1}. ${poi.name}\n${mapUrl(poi)}`)
         .join("\n\n");
@@ -4603,53 +2705,35 @@
       }
     }
 
-    document.querySelector("#extractBtn").addEventListener("click", extractPlaces);
+    document.querySelector("#extractBtn").addEventListener("click", () => extractPlaces());
+    sourceText.addEventListener("keydown", event => {
+      if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+        event.preventDefault();
+        extractPlaces();
+      }
+    });
+    document.querySelector("#demo").onclick = () => document.querySelector("#sampleBtn").click();
 
     imageOcrBtn.addEventListener("click", () => imageOcrInput.click());
     imageOcrInput.addEventListener("change", () => {
-      if (imageOcrInput.files?.length) recognizeMultipleScreenshots(imageOcrInput.files);
+      const files = Array.from(imageOcrInput.files);
+      imageOcrInput.value = "";
+      recognizeScreenshots(files);
     });
-    document.addEventListener?.("paste", (event) => {
-      const items = Array.from(event.clipboardData?.items || []);
-      const imgFiles = items.filter((it) => it.type.startsWith("image/")).map((it) => it.getAsFile()).filter(Boolean);
-      if (imgFiles.length) {
-        event.preventDefault();
-        recognizeMultipleScreenshots(imgFiles);
-      }
-    });
-    toggleSelectAllBtn?.addEventListener("click", () => {
-      const allChecked = pois.every((p) => p.selected !== false);
-      pois.forEach((p) => { p.selected = !allChecked; });
-      openBatchOffset = 0;
-      render();
-      persist();
-    });
-    deleteSelectedBtn?.addEventListener("click", () => {
-      const before = pois.length;
-      pois = pois.filter((p) => p.selected === false);
-      if (pois.length === before) {
-        saveStatus.textContent = "请先勾选要删除的地点";
-        return;
-      }
-      openBatchOffset = 0;
-      render();
-      persist();
-      saveStatus.textContent = `已删除 ${before - pois.length} 个选中地点`;
-    });
-    kmlBtn?.addEventListener("click", downloadKml);
-    journalJsonBtn?.addEventListener("click", copyJournalJson);
-    routeBtn?.addEventListener("click", openWalkingRoute);
     ocrRetry.addEventListener("click", (event) => {
       const language = event.target.closest("[data-ocr-language]")?.dataset.ocrLanguage;
-      if (language && lastOcrFile) recognizeScreenshot(lastOcrFile, language);
+      if (language && lastOcrFiles) recognizeScreenshots(lastOcrFiles, language);
     });
 
     document.querySelector("#sampleBtn").addEventListener("click", () => {
+      if ((pois.length || sourceText.value.trim()) && !confirm("用巴黎示例替换当前攻略和清单？")) return;
+      const previous = snapshot();
+      if (ocrBusy) byId("cancelOcr").click();
+      lastOcrFiles = null;
+      ocrRetry.classList.add("hidden");
       sourceText.value = SAMPLE_TEXT;
-      cityInput.value = cityInput.value || "Paris";
-      hasFailedExtraction = false;
-      render();
-      persist();
+      cityInput.value = "Paris";
+      extractPlaces(false,previous,true);
     });
 
     document.querySelector("#addBtn").addEventListener("click", addBlankPoi);
@@ -4659,13 +2743,17 @@
     document.querySelector("#copyLinksBtn").addEventListener("click", copyAllLinks);
 
     document.querySelector("#clearBtn").addEventListener("click", () => {
+      const previous = snapshot();
+      resetFilter();
+      feedback("已清空攻略和地点",previous);
       sourceText.value = "";
       cityInput.value = "";
       pois = [];
       hasFailedExtraction = false;
-      lastOcrFile = null;
+      if (ocrBusy) byId("cancelOcr").click();
+      lastOcrFiles = null;
       ocrRetry.classList.add("hidden");
-      localStorage.removeItem(STORAGE_KEY);
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* session only */ }
       render();
       saveStatus.textContent = "已清空";
     });
@@ -4674,12 +2762,13 @@
 
     sourceText.addEventListener("input", () => {
       hasFailedExtraction = false;
-      render();
+      emptyInitial.classList.remove("hidden");
+      emptyNoMatch.classList.add("hidden");
+      notice.hidden = true;
       persist();
     });
     cityInput.addEventListener("input", () => {
-      updateResultSummary();
-      render();
+      notice.hidden = true;
       persist();
     });
 
@@ -4692,6 +2781,7 @@
 
     loadSaved();
     render();
-  </script>
+
+</script>
 </body>
 </html>
